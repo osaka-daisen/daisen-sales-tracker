@@ -87,6 +87,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-of
 .shop .lnk a:active{background:#d3e6e1}
 .shop .tel{font-size:12.5px;font-weight:700;color:var(--teal-d);text-decoration:none;
   border-bottom:1px dashed var(--teal)}
+#fd-count .fresh{margin-left:10px;color:var(--ink-3)}
+#fd-count .stale{margin-left:10px;color:#b4451f;font-weight:700}
 .jobgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 @media(max-width:480px){.jobgrid{grid-template-columns:1fr}}
 .jobgrid a{display:block;text-align:center;text-decoration:none;font-size:13px;font-weight:700;
@@ -966,6 +968,7 @@ function renderJobs(){
 }
 
 var shops = [];
+var shopsUpdated = "";   // シート側の最終取得日。収集が止まったら画面で気づけるようにする
 function loadShops(){
   if (!endpoint()) { $("fd-status").textContent = "保存先が未設定のため読み込めません。"; return; }
   fetch(endpoint() + "?action=tabelog")
@@ -973,6 +976,7 @@ function loadShops(){
     .then(function(d){
       if (!d.ok || d.kind !== "tabelog" || !d.rows) throw new Error("まだ有効になっていません");
       shops = d.rows;
+      shopsUpdated = d.updated || "";
       renderShops();
     })
     .catch(function(){
@@ -999,7 +1003,7 @@ function renderShops(){
   });
 
   var host = $("fd-list");
-  $("fd-count").textContent = list.length + " 件（" + todayStr().replace(/-/g,"/") + " 以降にオープン）";
+  $("fd-count").innerHTML = esc(list.length + " 件（" + todayStr().replace(/-/g,"/") + " 以降にオープン）") + staleLabel();
   if (!list.length){ host.innerHTML = '<p class="hint">該当するお店がありません。</p>'; return; }
   host.innerHTML = list.slice(0, 120).map(function(sp, i){
     var kw = encodeURIComponent(sp.name + " " + sp.area + sp.address);
@@ -1028,6 +1032,17 @@ function renderShops(){
 function telDigits(t){
   var d = String(t || "").replace(/[^0-9]/g, "");
   return d.length >= 9 ? d : "";
+}
+/** データがいつ更新されたかを出す。古いまま放置されていたら赤で警告する。
+    収集が止まっていたのに3か月気づかなかったことがあるため、必ず目に入る場所に出す。 */
+function staleLabel(){
+  if (!shopsUpdated) return "";
+  var days = Math.round((new Date(todayStr()) - new Date(shopsUpdated.replace(/\//g, "-"))) / 86400000);
+  var txt = "データ最終更新 " + shopsUpdated;
+  if (days >= 4) {
+    return '<span class="stale">\u26a0 ' + esc(txt) + '（' + days + '日前。収集が止まっているかもしれません）</span>';
+  }
+  return '<span class="fresh">' + esc(txt) + '</span>';
 }
 /** オープンまであと何日か */
 function daysLabel(sp){
