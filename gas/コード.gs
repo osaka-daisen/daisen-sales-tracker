@@ -275,7 +275,15 @@ function tabelogRows_() {
   }
   var today = today_();
   var seen = {}, out = [];
-  ss.getSheets().slice(0, TABELOG_SCAN_SHEETS).forEach(function (sh) {
+  // ▼ 2026-12-25 修正
+  // 日付タブ（取得_M月D日）は新しい分が作られなくなることがあり、しかも先頭70枚しか
+  // 見ないため、新しい店が1件も出てこなくなる。「全データ統合」タブには重複を除いた
+  // 全件が入っているので、そのタブがあればそれだけを読む。
+  var sheets_ = ss.getSheets(), allSheet_ = null;
+  for (var si_ = 0; si_ < sheets_.length; si_++) {
+    if (sheets_[si_].getName() === '全データ統合') { allSheet_ = sheets_[si_]; break; }
+  }
+  (allSheet_ ? [allSheet_] : sheets_.slice(0, TABELOG_SCAN_SHEETS)).forEach(function (sh) {
     var last = sh.getLastRow();
     if (last < 2) return;
     var values = sh.getRange(1, 1, last, sh.getLastColumn()).getValues();
