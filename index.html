@@ -212,13 +212,17 @@ tfoot td{font-weight:700;background:#f7faf9}
 
     <div class="card">
       <h2>求人から探す</h2>
-      <p class="hint">オープニングスタッフの募集は開店の1〜2か月前に出ます。建築確認より遅く、食べログより早く掴めます。</p>
-      <div class="filters">
+<p class="hint">求人で見つけた開業予定です。掲載元で所在地と開業日を確認してから「登録」で新規入力に進んでください。</p>
+<div class="filters"><select id="jdCity" aria-label="市"><option value="">大阪市・堺市すべて</option><option>大阪市</option><option>堺市</option></select>
+<input id="jdQ" placeholder="店名・住所・建物名・階数で絞る" aria-label="求人検索"></div>
+<div class="filters"><select id="jdFlag" aria-label="更新区分"><option value="">すべての更新区分</option><option>新着</option><option>変更</option><option>既出</option></select></div>
+<p class="hint" id="jdCount" aria-live="polite"></p><div id="jdCards"></div>
+<details style="margin-top:16px"><summary style="cursor:pointer;font-weight:bold">求人サイトで直接検索</summary><div class="filters">
         <select id="fd-jarea"><option value="大阪市">大阪市</option><option value="堺市">堺市</option></select>
       </div>
       <div id="fd-jobs"></div>
       <a class="linkrow" href="https://www.hellowork.mhlw.go.jp/kensaku/GECA110010.do?action=initDisp&screenId=GECA110010" target="_blank" rel="noopener">
-        <span class="t">ハローワーク 求人情報検索</span><span class="d">条件は画面で入力してください</span><span class="arw">›</span></a>
+        <span class="t">ハローワーク 求人情報検索</span><span class="d">条件は画面で入力してください</span><span class="arw">›</span></a></details>
     </div>
 
     <div class="card">
@@ -1149,6 +1153,43 @@ state.targets = {"木村":22000, "原田":22000, "藤川":16000};
 buildMasters();
 syncAreaLabel();
 renderJobs();
+(function(){
+const showJobs=(function(feed){
+const el=id=>document.getElementById(id);
+const link=(label,url)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
+function draw(){
+ const q=el('jdQ').value.trim().toLowerCase(), flag=el('jdFlag').value;
+ const all=feed.rows.filter(r=>r.addr.startsWith(el('jdCity').value)&&(!flag||r.flag===flag)&&[r.name,r.addr,r.building,r.floor,r.genre,...r.links.map(l=>l[0])].join(' ').toLowerCase().includes(q));
+ const stale=Date.parse(todayStr())-Date.parse(feed.day)>=172800000;
+ el('jdCount').innerHTML=(feed.warning?'<span class="stale">'+esc(feed.warning)+'</span> ':'')+all.length+'件 ／ 新着 '+all.filter(r=>r.flag==='新着').length+'件　<span class="'+(stale?'stale':'fresh')+'">更新 '+esc(feed.day)+(stale?'　更新状況を確認してください':'')+'</span>';
+ const host=el('jdCards');
+ host.innerHTML=all.map(r=>{
+ const kw=encodeURIComponent(r.addr+' '+r.building+' '+r.name);
+ return '<div class="shop"><div class="n"><span class="open">'+esc(r.flag)+'</span> '+esc(r.name)+'</div><div class="g">'+esc(r.genre)+'</div><div class="a">'+esc(r.addr)+'</div><div style="display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;background:#f3f8f7;border-radius:8px;padding:8px 10px;margin-top:7px;font-size:13px"><span>建物名　'+(r.building?'<strong>'+esc(r.building)+'</strong>':'未確認')+'</span><span>階数　'+(r.floor?'<strong style="color:#006e61">'+esc(r.floor)+(r.name.startsWith("オーケー")?"（売場）":"")+'</strong>':'未確認')+'</span></div><div class="g">'+esc(r.note)+'</div><div class="lnk">'+r.links.filter(l=>/^https:\/\//i.test(l[1])).map(l=>link(...l)).join('')+link('地図','https://www.google.com/maps/search/?api=1&query='+kw)+link('検索','https://www.google.com/search?q='+kw)+'</div><div class="foot"><span class="open">'+esc(r.open)+'</span><button type="button" class="go">登録</button></div></div>';
+ }).join('')||'<p class="hint">該当する求人はありません。</p>';
+ host.querySelectorAll('.go').forEach((b,i)=>b.onclick=()=>{
+ const r=all[i],m=r.addr.match(/^(?:大阪市)?((?:堺市)?[^区]+区)(.*)$/);
+ const type=[[/スーパー/,'スーパー'],[/居酒屋/,'居酒屋'],[/飲食|ピザ|レストラン|和食/,'飲食店'],[/クリニック|美容医療/,'病院'],[/介護|老人ホーム/,'介護施設'],[/美容室/,'美容室'],[/小売|薬局|家電|ジーンズ/,'店舗'],[/美容|サロン/,'サービス業']].find(x=>x[0].test(r.genre));
+ prefillFrom({name:r.name.startsWith('施設名未確認')?'':r.name,area:m?m[1]:'',address:[m?m[2]:r.addr,r.building,r.floor].filter(Boolean).join(" "),industry:type?type[1]:'',genre:'求人・'+r.links.map(l=>l[0]).join('/')+'　'+r.genre+'　'+r.note,open:r.open});
+ });
+}
+el('jdQ').oninput=draw;el('jdCity').onchange=el('jdFlag').onchange=draw;draw();
+})
+;
+const count=document.getElementById('jdCount');
+count.textContent='求人を読み込んでいます…';
+const ctrl=new AbortController();
+const timer=setTimeout(()=>ctrl.abort(),15000);
+fetch('./jobs-feed.json',{cache:'no-store',signal:ctrl.signal}).then(res=>{
+ if(!res.ok)throw Error();
+ return res.json();
+}).then(feed=>{
+ if(!feed.day||!Array.isArray(feed.rows))throw Error();
+ showJobs(feed);
+}).catch(()=>{
+ count.textContent='求人の取得に失敗しました。再読み込みしてください。';
+}).finally(()=>clearTimeout(timer));
+})();
 if (location.hash === "#find") tab("t-find");
 state.me = localStorage.getItem(LS.me) || "";
 if (state.me) $("who").textContent = "担当：" + state.me;

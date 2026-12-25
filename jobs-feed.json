@@ -1,0 +1,401 @@
+{
+  "day": "2026-12-25",
+  "rows": [
+    {
+      "building": "グラングリーン大阪 南館",
+      "floor": "地下1階",
+      "flag": "既出",
+      "open": "2027年1月",
+      "name": "たけふく（新店）",
+      "addr": "大阪市北区大深町5-54",
+      "genre": "飲食・グラングリーン大阪南館",
+      "note": "前回資料から継続・要確認",
+      "links": [
+        [
+          "求人飲食店ドットコム",
+          "https://job.inshokuten.com/kansai/work/detail/93984?searchJobCharacteristicId=29&searchType=a"
+        ]
+      ]
+    },
+    {
+      "building": "コンフォリア・リヴ谷町四丁目",
+      "floor": "",
+      "flag": "既出",
+      "open": "2027年1月",
+      "name": "八百屋とごはん うちいけ（仮）",
+      "addr": "大阪市中央区北新町2-10",
+      "genre": "飲食",
+      "note": "前回資料から継続・要確認",
+      "links": [
+        [
+          "求人飲食店ドットコム",
+          "https://job.inshokuten.com/kansai/work/detail/96196?assistLinkCode=43"
+        ]
+      ]
+    },
+    {
+      "building": "",
+      "floor": "2階",
+      "flag": "変更",
+      "open": "2027年1月27日",
+      "name": "オーケー 下新庄店（仮称）",
+      "addr": "大阪市東淀川区下新庄4丁目",
+      "genre": "スーパー・公式で開店日判明。仮住所と番地が異なるため要確認",
+      "note": "公式発表あり・売場は2階、1階は駐車場",
+      "links": [
+        [
+          "バイトル",
+          "https://www.baitoru.com/jobdetail/165641963?pname=link_job_detail_sp_jlist_all_p_3_26_zaki_1"
+        ],
+        [
+          "企業発表",
+          "https://ok-corporation.jp/news/entry-3548.html"
+        ]
+      ]
+    },
+    {
+      "building": "",
+      "floor": "",
+      "flag": "既出",
+      "open": "2027年1月",
+      "name": "ドラッグストアコスモス 深井中町店",
+      "addr": "堺市中区深井中町",
+      "genre": "公式は中旬、求人ボックスは下旬",
+      "note": "前回資料から継続・要確認",
+      "links": [
+        [
+          "求人ボックス",
+          "https://xn--pckua2a7gp15o89zb.com/%E3%82%B3%E3%82%B9%E3%83%A2%E3%82%B9%E8%96%AC%E5%93%81-%E3%83%90%E3%82%A4%E3%83%88%E3%81%AE%E4%BB%95%E4%BA%8B-%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A0%BA%E5%B8%82"
+        ],
+        [
+          "企業公式",
+          "https://cosmospc-job.net/jobfind-pc/job/All/134043"
+        ]
+      ]
+    },
+    {
+      "building": "あべの旭町ビル",
+      "floor": "3階",
+      "flag": "既出",
+      "open": "2027年1〜3月",
+      "name": "ミダシー天王寺店",
+      "addr": "大阪市阿倍野区旭町1-1-14",
+      "genre": "眉毛サロン",
+      "note": "前回資料から継続・要確認",
+      "links": [
+        [
+          "リジョブ",
+          "https://relax-job.com/job/B6609713/sid/938184"
+        ]
+      ]
+    },
+    {
+      "building": "",
+      "floor": "",
+      "flag": "新着",
+      "open": "2027年1月",
+      "name": "すこやかな心",
+      "addr": "堺市東区高松223-4",
+      "genre": "放課後等デイサービス",
+      "note": "公開検索抜粋・要確認",
+      "links": [
+        [
+          "ジョブメドレー",
+          "https://job-medley.com/facility/601507/"
+        ]
+      ]
+    },
+    {
+      "building": "",
+      "floor": "",
+      "flag": "新着",
+      "open": "2027年1月上旬",
+      "name": "ムスび（店名未確認）",
+      "addr": "大阪市浪速区恵美須東1-23-11",
+      "genre": "オーダージーンズ",
+      "note": "公開検索抜粋・要確認",
+      "links": [
+        [
+          "Airワーク",
+          "https://arwrk.net/recruit/musuvi/14619028/"
+        ]
+      ]
+    },
+    {
+      "building": "なんばマルイ",
+      "floor": "1階",
+      "flag": "既出",
+      "open": "2027年2月",
+      "name": "シェイクシャック なんばマルイ店",
+      "addr": "大阪市中央区難波3-8-9",
+      "genre": "飲食",
+      "note": "企業発表で所在地を確認",
+      "links": [
+        [
+          "求人ボックス",
+          "https://xn--pckua2a7gp15o89zb.com/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E4%BA%88%E5%AE%9A%E3%81%AE%E4%BB%95%E4%BA%8B-%E5%A4%A7%E9%98%AA%E5%BA%9C"
+        ],
+        [
+          "企業発表",
+          "https://prtimes.com/main/html/rd/p/000001108.000005743.html"
+        ]
+      ]
+    },
+    {
+      "building": "三井ガーデンホテル大阪堂島浜プレミア",
+      "floor": "25階",
+      "flag": "既出",
+      "open": "2027年2月26日",
+      "name": "BABEL",
+      "addr": "大阪市北区堂島浜2-1-9",
+      "genre": "ホテル内レストラン・25階",
+      "note": "前回資料から継続・要確認",
+      "links": [
+        [
+          "求人飲食店ドットコム",
+          "https://job.inshokuten.com/kansai/work/detail/95432?searchSkillKeyId=22"
+        ]
+      ]
+    },
+    {
+      "building": "イースクエア茶屋町",
+      "floor": "2階",
+      "flag": "既出",
+      "open": "2027年2月／3月",
+      "name": "じぶんどき 梅田茶屋町本店（仮）",
+      "addr": "大阪市北区茶屋町2-16",
+      "genre": "和食・見出しと店舗欄で月が異なる",
+      "note": "前回資料から継続・要確認",
+      "links": [
+        [
+          "求人飲食店ドットコム①",
+          "https://job.inshokuten.com/kansai/work/detail/93236?searchJobCharacteristicId=15"
+        ],
+        [
+          "求人飲食店ドットコム②",
+          "https://job.inshokuten.com/kansai/work/detail/93236?searchType=b"
+        ]
+      ]
+    },
+    {
+      "building": "JR大阪駅西口 バルチカM",
+      "floor": "",
+      "flag": "既出",
+      "open": "2027年3月",
+      "name": "400℃ PIZZA OSAKA",
+      "addr": "大阪市北区梅田3-1-1",
+      "genre": "ピザ・2媒体で一致",
+      "note": "前回資料から継続・要確認",
+      "links": [
+        [
+          "求人ボックス",
+          "https://xn--pckua2a7gp15o89zb.com/jbi/3f309f2f6c1e7635531f61f3bd9ead87"
+        ],
+        [
+          "求人飲食店ドットコム",
+          "https://job.inshokuten.com/kansai/work/detail/92483?assistLinkCode=15"
+        ]
+      ]
+    },
+    {
+      "building": "",
+      "floor": "",
+      "flag": "既出",
+      "open": "2027年3月",
+      "name": "酔いLABO（仮）",
+      "addr": "堺市堺区中瓦町1丁3-14",
+      "genre": "飲食・堺東駅周辺",
+      "note": "前回資料から継続・要確認",
+      "links": [
+        [
+          "バイトル",
+          "https://www.baitoru.com/jobdetail/168361878"
+        ]
+      ]
+    },
+    {
+      "building": "",
+      "floor": "",
+      "flag": "既出",
+      "open": "2027年3月",
+      "name": "株式会社AJ 母子特化型訪問看護ステーション",
+      "addr": "堺市西区浜寺石津町西5丁3-19",
+      "genre": "訪問看護",
+      "note": "前回資料から継続・要確認",
+      "links": [
+        [
+          "Airワーク",
+          "https://arwrk.net/recruit/crtm7lxc2351guo/13768491/"
+        ]
+      ]
+    },
+    {
+      "building": "",
+      "floor": "",
+      "flag": "新着",
+      "open": "2027年3月1日予定",
+      "name": "はーとふる堺東",
+      "addr": "堺市堺区賑町2丁1-6",
+      "genre": "住宅型有料老人ホーム",
+      "note": "企業は3月・堺区。求人の区名と相違、日付は要確認",
+      "links": [
+        [
+          "ジョブメドレー",
+          "https://job-medley.com/facility/591767/"
+        ],
+        [
+          "企業採用",
+          "https://job-gear.net/heartfulcare2/AE0611104763/MDamp_kyujin_d.htm"
+        ]
+      ]
+    },
+    {
+      "building": "",
+      "floor": "",
+      "flag": "既出",
+      "open": "2027年春頃",
+      "name": "ケーズデンキ 堺大仙店（仮称）",
+      "addr": "堺市堺区大仙西町6丁",
+      "genre": "家電量販店・番地未定",
+      "note": "前回資料から継続・要確認",
+      "links": [
+        [
+          "バイトル",
+          "https://www.baitoru.com/jobdetail/165841210"
+        ]
+      ]
+    },
+    {
+      "building": "",
+      "floor": "",
+      "flag": "既出",
+      "open": "2027年4月頃",
+      "name": "TREAT 上本町店",
+      "addr": "大阪市天王寺区上本町6丁目2",
+      "genre": "美容・新商業ビルへの出店、移転か要確認",
+      "note": "前回資料から継続・要確認",
+      "links": [
+        [
+          "リジョブ",
+          "https://relax-job.com/shop/867832"
+        ]
+      ]
+    },
+    {
+      "building": "",
+      "floor": "",
+      "flag": "既出",
+      "open": "2027年4月末",
+      "name": "GRAS by HEADLIGHT 阿倍野",
+      "addr": "大阪市阿倍野区阿倍野筋2",
+      "genre": "美容室",
+      "note": "前回資料から継続・要確認",
+      "links": [
+        [
+          "リジョブ",
+          "https://relax-job.com/shop/943667"
+        ]
+      ]
+    },
+    {
+      "building": "",
+      "floor": "",
+      "flag": "既出",
+      "open": "2027年4月1日",
+      "name": "いろどり堺石津（仮称）",
+      "addr": "堺市堺区菅原通5-39-1",
+      "genre": "住宅型有料老人ホーム",
+      "note": "前回資料から継続・要確認",
+      "links": [
+        [
+          "ジョブメドレー",
+          "https://job-medley.com/facility/594849/"
+        ]
+      ]
+    },
+    {
+      "building": "",
+      "floor": "",
+      "flag": "既出",
+      "open": "2027年5月",
+      "name": "施設名未確認",
+      "addr": "堺市北区蔵前町",
+      "genre": "介護・同じ町と月の2求人を暫定統合、施設名未確認",
+      "note": "前回資料から継続・要確認",
+      "links": [
+        [
+          "求人ボックス",
+          "https://xn--pckua2a7gp15o89zb.com/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%8B%E3%83%B3%E3%82%B0%E3%82%B9%E3%82%BF%E3%83%83%E3%83%95-%E3%83%95%E3%83%AB%E3%82%BF%E3%82%A4%E3%83%A0%E3%81%AE%E4%BB%95%E4%BA%8B-%E5%A0%BA%E5%B8%82%E5%8C%97%E5%8C%BA"
+        ],
+        [
+          "Indeed",
+          "https://jp.indeed.com/viewjob?jk=00902093974ac8e9"
+        ]
+      ]
+    },
+    {
+      "building": "JMFビル阿倍野01",
+      "floor": "8階",
+      "flag": "新着",
+      "open": "2027年6月",
+      "name": "天王寺ARTクリニック",
+      "addr": "大阪市阿倍野区阿倍野筋1-4-7",
+      "genre": "クリニック",
+      "note": "公開検索抜粋・要確認",
+      "links": [
+        [
+          "ジョブメドレー",
+          "https://job-medley.com/facility/591596/"
+        ]
+      ]
+    },
+    {
+      "building": "パークスタワー",
+      "floor": "8階",
+      "flag": "新着",
+      "open": "2027年6月",
+      "name": "表参道総合医療クリニック 大阪院",
+      "addr": "大阪市浪速区難波中2-10-70",
+      "genre": "クリニック",
+      "note": "公開検索抜粋・要確認・開院月は4月と6月の記載あり",
+      "links": [
+        [
+          "ジョブメドレー",
+          "https://job-medley.com/facility/594649/?ref_page=facility_detail&ref_target=nearest"
+        ]
+      ]
+    },
+    {
+      "building": "",
+      "floor": "",
+      "flag": "新着",
+      "open": "2027年8月1日",
+      "name": "アリエル美容クリニック大阪院",
+      "addr": "大阪市北区梅田",
+      "genre": "美容医療",
+      "note": "公開検索抜粋・要確認",
+      "links": [
+        [
+          "ジョブメドレー",
+          "https://job-medley.com/facility/596868/"
+        ]
+      ]
+    },
+    {
+      "building": "",
+      "floor": "",
+      "flag": "新着",
+      "open": "2027年9月",
+      "name": "施設名未確認（浅香駅付近）",
+      "addr": "堺市北区",
+      "genre": "医療特化型有料老人ホーム・30室",
+      "note": "公開検索抜粋・要確認",
+      "links": [
+        [
+          "Indeed",
+          "https://jp.indeed.com/viewjob?jk=5e3dfe840344ff2e"
+        ]
+      ]
+    }
+  ]
+}
