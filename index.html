@@ -172,8 +172,18 @@ tfoot td{font-weight:700;background:#f7faf9}
 [hidden]{display:none !important}
 .setup{font-size:13px;line-height:1.9}
 .setup code{background:var(--teal-l);padding:2px 6px;border-radius:5px;font-size:12px;word-break:break-all}
-@media(max-width:600px){nav.tabs button{font-size:12px;white-space:nowrap;padding:13px 1px}nav.tabs button:last-child{flex:1.3}}
-body:has(#v-board:not([hidden])) .wrap{padding-block:0}
+@media(max-width:600px){nav.tabs button{font-size:12px;white-space:nowrap;padding:13px 1px}}
+
+#v-sum .tools{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:9px 0}
+#v-sum .tools button,#v-sum .tools a,#s-table button{font:inherit;font-size:13px;cursor:pointer;color:#006e63;background:#e4f4ef;border:0;border-radius:8px;padding:9px;text-decoration:none}
+#v-sum .tools .go{background:#007e70;color:white}
+#v-sum .tools input{min-width:0;width:100%}
+#v-sum .tools label{flex:1;min-width:125px;font-size:12px}
+#v-sum .scroll{overflow:auto;max-height:390px}
+#v-sum .scroll td,#v-sum .scroll th{white-space:nowrap;text-align:left;padding:10px}
+#v-sum summary{font-weight:bold;cursor:pointer}
+#v-sum .tools button:hover{background:#14504a;color:white}
+#v-sum .kpi .n{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -188,12 +198,9 @@ body:has(#v-board:not([hidden])) .wrap{padding-block:0}
   <button id="t-find" role="tab" aria-selected="false">探す</button>
   <button id="t-new"  role="tab" aria-selected="true">新規登録</button>
   <button id="t-list" role="tab" aria-selected="false">案件</button>
-  <button id="t-sum"  role="tab" aria-selected="false">活動集計</button>
-  <button id="t-board" role="tab" aria-selected="false">見積・成約</button>
+  <button id="t-sum"  role="tab" aria-selected="false">集計</button>
 </nav>
-<section id="v-board" hidden>
-  <iframe id="board" title="見積管理と成約実績" style="display:block;border:none;width:100%;height:calc(100dvh - 54px);min-height:480px"></iframe>
-</section>
+
 
 <div class="wrap">
   <div class="pending" id="pending" hidden></div>
@@ -333,37 +340,25 @@ body:has(#v-board:not([hidden])) .wrap{padding-block:0}
   <!-- ============ 集計 ============ -->
   <section id="v-sum" hidden>
     <div class="card">
-      <h2>今日の動き</h2>
-      <p class="hint">訪問した日（AP日）で数えています</p>
-      <div class="kpis" id="s-today"></div>
+      <div class="tools"><h2 style="margin:0 auto 0 0">営業・見積集計</h2><a class="go" href="https://osaka-daisen.github.io/estimate/" target="_blank" rel="noreferrer">＋ 見積書を作成 ↗</a></div>
+      <div class="filters"><select id="s-month" aria-label="対象月"></select><select id="s-scope" aria-label="担当者"></select></div>
+      <div class="tools" id="periods"><button data-n="0">今月</button><button data-n="1">先月</button><button data-n="3">直近3か月</button><button data-n="12">今年</button><button data-n="-1">全期間</button></div>
+      <div class="tools"><label>開始日<input type="date" id="startDay"></label><label>終了日<input type="date" id="endDay"></label><button class="go" id="applyDays">期間を適用</button></div>
+      <p class="hint" id="currentPeriod"></p><p id="rangeError" role="alert"></p>
+      <p class="hint" id="loadInfo">営業データを読み込み中…</p>
     </div>
-
-    <div class="card">
-      <div class="filters">
-        <select id="s-month"></select>
-        <select id="s-scope"><option value="">全員</option></select>
-      </div>
-      <p class="hint" style="margin:0">活動はAP日、成績は契約日で集計します。</p>
-    </div>
-
-    <div class="card">
-      <h2>活動</h2>
-      <p class="hint">その月に動いた件数。AP日・見積提出日で数えます</p>
-      <div class="kpis" id="s-act"></div>
-    </div>
-
-    <div class="card">
-      <h2>成績</h2>
-      <p class="hint">その月に契約した件数と金額。契約日で数えます</p>
-      <div class="kpis" id="s-res"></div>
-      <button class="linkrow" style="width:100%;background:white;cursor:pointer" type="button" id="jump-wins"><span class="t">この月の成約明細・全員合計を見る</span><span class="arw">›</span></button>
-    </div>
-
-    <div class="card">
-      <h2>担当者別</h2>
-      <p class="hint">AP・見積・予定は活動（発生日）、契約・金額は成績（契約日）です</p>
+    <div class="card"><h2>営業全員の契約実績</h2><div class="kpis" id="allWins"></div>
+      <p class="hint">担当者名を押すと、その人の活動と明細に絞り込みます。契約日が空欄の案件は案件日を使います。</p>
       <div style="overflow-x:auto"><table id="s-table"></table></div>
     </div>
+    <div class="card"><h2 id="scopeLabel">営業活動</h2><p class="hint">訪問はAP日、見積は提出日、成約は契約日で集計</p><div class="kpis" id="s-act"></div><div class="kpis" style="margin-top:10px" id="s-res"></div></div>
+    <div class="card"><h2>成約・見積の明細</h2><div class="filters"><select id="detailType"><option>成約一覧</option><option>見積提出</option><option>営業案件</option><option>追客候補</option><option>見積作成履歴</option></select><input id="detailQ" placeholder="顧客・物件・担当者で検索"></div>
+      <p class="hint" id="detailCount"></p><div class="scroll" id="detailsTable"></div>
+      <p id="docState" class="hint"></p><div class="tools"><button id="reloadDoc">共有履歴を更新</button><button id="deviceDocs">この端末の見積履歴を表示</button></div>
+      <small>書類は作成日・税込で別集計。再印刷を含む場合があります。顧客名の一致は候補のみです。</small>
+    </div>
+    <details class="card" open><summary>顧客別・担当者別の金額</summary><div id="breakdown"></div></details>
+    <div class="card"><h2>今日の動き</h2><p class="hint">期間指定にかかわらず本日を基準に表示</p><div class="kpis" id="s-today"></div></div>
     <div class="split">
       <div class="card"><h2>AP方法の内訳</h2><ul class="rank" id="s-method"></ul></div>
       <div class="card"><h2>結果の内訳</h2><ul class="rank" id="s-result"></ul></div>
@@ -508,6 +503,7 @@ function load(){
     .then(function(r){ return r.json(); })
     .then(function(d){
       if (!d.ok) throw new Error(d.error || "読み込みに失敗しました");
+      $("loadInfo").textContent="";
       state.rows = d.rows || [];
       state.logs = d.logs || [];
       state.masters = d.masters || {};
@@ -516,7 +512,7 @@ function load(){
       renderList();
       renderSummary();
     })
-    .catch(function(e){ toast("読み込めませんでした：" + e.message, true); });
+    .catch(function(e){ $("loadInfo").textContent="営業データ取得失敗。表示中の数値は未確定です。";toast("読み込めませんでした：" + e.message, true); });
 }
 
 /* ---------- 選択肢の組み立て ---------- */
@@ -600,7 +596,7 @@ function buildMasters(){
   fillChips($("f-result"), m.result||[], false);
   $("f-result").addEventListener("click", syncAutoStatus);
   fillSelect($("l-person"), (m.person||[]), "全員");
-  fillSelect($("s-scope"), (m.person||[]), "全員");
+  fillSelect($("s-scope"), Array.from(new Set((m.person||[]).concat(state.rows.concat(state.logs).map(r=>r.person).filter(Boolean),Object.keys(state.targets)))), "全員");
   var st = $("l-status"); fillSelect(st, m.status||[], "すべてのステータス");
   if (state.me) $("l-person").value = state.me;
   // 月の選択肢
@@ -839,7 +835,74 @@ function dkey(s){
 function apDate(r){ return dkey(r.date); }
 function quoteDateOf(r){ return dkey(r.quoteDate) || dkey(r.date); }
 function contractDateOf(r){ return dkey(r.contractDate) || dkey(r.date); }
-function inMonth(key, month){ return key.slice(0,7) === month; }
+var custom=null,summaryLoaded=false,sharedDocs=[],deviceRows=[],docsState="共有履歴は未取得";
+function inMonth(k,m){return custom?custom.all||!!k&&k>=custom.a&&k<=custom.b:!!m&&k.slice(0,7)===m}
+function chooseRange(a,b){
+ if(!a||!b||a>b){$("rangeError").textContent="開始日・終了日を正しい順に指定してください";return}
+ custom={a:dkey(a),b:dkey(b)};renderSummary()
+}
+$("applyDays").onclick=()=>chooseRange($("startDay").value,$("endDay").value);
+$("periods").onclick=function(e){
+ if(!e.target.dataset.n)return;
+ const n=Number(e.target.dataset.n),now=new Date(),y=now.getFullYear(),m=now.getMonth();
+ const key=(mo,dd)=>{const dt=new Date(y,mo,dd);return dkey(dt.getFullYear()+"/"+(dt.getMonth()+1)+"/"+dt.getDate())};
+ if(n===-1)custom={all:true};
+ else if(n===3||n===12)custom={a:key(n===3?m-2:0,1),b:key(n===3?m+1:12,0)};
+ else{custom=null;const sel=$("s-month"),v=key(m-n,1).slice(0,7);if(![...sel.options].some(o=>o.value===v))sel.add(new Option(v,v));sel.value=v}
+ renderSummary()
+};
+function docDate(t){const dt=new Date(t);return isNaN(dt)?dkey(t):new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(dt).replaceAll('-','/')}
+async function readDocs(){
+ summaryLoaded=true;docsState="共有履歴を取得中…";$("docState").textContent=docsState;
+ try{
+ const res=await fetch("https://script.google.com/macros/s/AKfycbzmSkDq9_8PAc706RNqccvp0zFKVcUiO2fkwYEAxzcE41-fgMbZ-EOf9dQz5wXXnRuW/exec?action=list&limit=1000",{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(25000)}),data=await res.json();
+ if(!res.ok||!data.ok||!Array.isArray(data.rows))throw Error();
+ sharedDocs=data.rows.filter(x=>x.type==="見積書").map(x=>({date:docDate(x.at),name:x.client,site:x.subject,person:x.person,value:x.amount,source:"共有"}));
+ docsState="共有履歴を取得済み"+(data.rows.length>=1000?"（直近1,000行）":"");
+ }catch{docsState="共有履歴を取得できません。作成額は未確定です。";summaryLoaded=false}
+ renderSummary()
+}
+$("reloadDoc").onclick=readDocs;
+$("deviceDocs").onclick=function(){
+ try{deviceRows=JSON.parse(localStorage.getItem('estimate_history')||'[]').map(x=>({date:docDate(x.savedAt),name:x.clientName,site:x.siteName,person:"不明",value:x.tot,source:"端末"}));$("detailType").value="見積作成履歴";$("s-scope").value="";this.textContent="端末履歴 "+deviceRows.length+"件・再取得";renderSummary()}catch{this.textContent="端末履歴を読み取れません"}
+};
+$("detailType").onchange=renderSummary;
+$("detailQ").oninput=()=>summaryDetails($("s-month").value,$("s-scope").value);
+function summaryDetails(m,scope){
+ const by=r=>!scope||r.person===scope,inside=k=>inMonth(k,m),num=v=>Number(String(v??"").replace(/[,¥円 ]/g,''))||0,has=v=>v!=null&&String(v).trim()!=="",sum=(a,k)=>a.reduce((n,r)=>n+num(r[k]),0),money=v=>has(v)?yen(num(v))+"円":"未記録";
+ $("rangeError").textContent="";
+ let a,b;
+ if(custom){a=custom.a||'';b=custom.b||'';$("s-month").selectedIndex=-1}
+ else if(m){a=m+"/01";const [y,mo]=m.split('/').map(Number);b=m+"/"+new Date(y,mo,0).getDate()}
+ if(document.activeElement!==$("detailQ")){
+ $("startDay").value=(a||'').replaceAll('/','-');$("endDay").value=(b||'').replaceAll('/','-')}
+ $("currentPeriod").textContent=(a?a+" 〜 "+b:"全期間")+"　／　"+(scope||"全員")+(custom?"　月間目標は月選択時に表示":"");
+ $("scopeLabel").textContent=(scope||"全員")+" の営業活動・成約";
+ const kind=r=>statusKind(r.status).k,won=state.rows.filter(r=>kind(r)==='contract'&&inside(contractDateOf(r))),quotes=state.rows.filter(r=>['contract','planned','quote'].includes(kind(r))&&inside(quoteDateOf(r))),events=apEvents('').filter(r=>inside(r.date)),known=won.filter(r=>has(r.contract)),value=sum(won,'contract');
+ $("allWins").innerHTML=kpi(won.length,'成約件数')+kpi(known.length||!won.length?yen(value)+'円':'未記録','全員の契約金額',true)+kpi(known.length?yen(Math.round(value/known.length))+'円':'—','平均契約額',true)+kpi(won.length-known.length,'金額未記録');
+ const people=[...new Set([...Object.keys(state.targets),...state.rows.concat(events).map(r=>r.person||'')])];
+ const tbl=(h,rs)=>'<table><thead><tr>'+h.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rs.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ const stats=p=>{
+ const sel=r=>p===null||(r.person||'')===p,qs=quotes.filter(sel),cs=won.filter(sel),amt=sum(cs,'contract'),tg=custom?0:p===null?Object.values(state.targets).reduce((n,v)=>n+num(v),0):num(state.targets[p]);
+ return [p===null?'全員合計':p||'未設定',events.filter(sel).length,qs.length,qs.filter(r=>kind(r)==='planned').length,cs.length,cs.length&&!cs.some(r=>has(r.contract))?'未記録':money(amt),tg?money(tg):'—',tg?Math.round(amt/tg*100)+'%':'—']};
+ const table=$("s-table");table.innerHTML=tbl(['担当','AP','見積','予定','契約','契約金額','目標','達成率'],[...people.map(stats),stats(null)]).slice(7,-8);
+ Array.from(table.tBodies[0].rows).forEach((tr,i)=>{let p=people[i];if(p==='')return;let btn=document.createElement('button');btn.textContent=tr.cells[0].textContent;btn.onclick=()=>{$('s-scope').value=p||'';renderSummary()};tr.cells[0].replaceChildren(btn)});
+ const docs=sharedDocs.concat(deviceRows).filter(r=>inside(r.date)&&by(r)),mode=$('detailType').selectedIndex,q=$('detailQ').value.toLowerCase().trim();
+ const arr=[won,quotes,state.rows.filter(r=>inside(quoteDateOf(r))),quotes.filter(r=>kind(r)!=='contract'),docs][mode].filter(by).filter(r=>[r.company,r.shopName,r.person,r.name,r.site,r.status].join(' ').toLowerCase().includes(q));
+ const when=r=>mode===0?contractDateOf(r):mode===4?r.date:quoteDateOf(r);
+ arr.sort((a,b)=>when(b).localeCompare(when(a)));
+ const norm=x=>String(x||'').normalize('NFKC').replace(/株式会社|\(株\)|\s/g,'').toLowerCase();
+ const lines=arr.map(r=>mode===4?[r.date,r.source,r.name,r.site,r.person,money(r.value),state.rows.filter(x=>norm(r.name)&&[x.company,x.shopName].some(n=>norm(n)===norm(r.name))).map(x=>[x.shopName,x.person,x.status].join(' ')).join(' ／ ')||'なし']:[(when(r)||'不明')+(!dkey(mode===0?r.contractDate:r.quoteDate)&&when(r)?'（案件日）':''),r.company,r.shopName,r.person,money(r.quote),kind(r)==='contract'?money(r.contract):'—',kind(r)==='contract'&&has(r.contract)&&has(r.quote)?money(num(r.contract)-num(r.quote)):'—',r.status,r.next]);
+ $('detailsTable').innerHTML=lines.length?tbl(mode===4?['作成日','履歴','顧客','件名・物件','担当','作成額','営業案件の候補']:['日付','顧客','物件','担当','見積額','成約額','差額','状況','次回'],lines):'<p class="hint">該当する記録はありません</p>';
+ $('detailCount').textContent=arr.length+' 件　'+(mode===4?'共有 '+money(sum(arr.filter(r=>r.source==='共有'),'value'))+' ／ 端末 '+money(sum(arr.filter(r=>r.source==='端末'),'value')):(mode===0?'契約金額 ':'見積金額 ')+money(sum(arr,mode===0?'contract':'quote')));
+ $('docState').textContent=docsState+'　端末履歴は担当者不明のため全員選択時のみ表示';
+ function group(title,rows,key,val){
+ const g=new Map;rows.filter(by).forEach(r=>{let n=key(r)||'未設定';if(!g.has(n))g.set(n,[]);g.get(n).push(r)});
+ return '<h3>'+title+'</h3><div class="scroll">'+tbl(['名称','件数','記録金額'],[...g].map(([n,v])=>[n,v.length,v.some(r=>has(r[val]))?money(sum(v,val)):'未記録']))+'</div>'}
+ const client=r=>r.company||r.shopName;
+ $('breakdown').innerHTML=group('成約 ／ 顧客別',won,client,'contract')+group('提出見積 ／ 担当者別',quotes,r=>r.person,'quote')+group('提出見積 ／ 顧客別',quotes,client,'quote')+group('共有見積 ／ 作成者別',docs.filter(r=>r.source==='共有'),r=>r.person,'value')+group('共有見積 ／ 顧客別',docs.filter(r=>r.source==='共有'),r=>r.name,'value')+(deviceRows.length?group('端末見積 ／ 顧客別',docs.filter(r=>r.source==='端末'),r=>r.name,'value'):'');
+}
+
 
 /* AP件数は活動ログの件数で数える（同じ先に3回行けば3AP）。
    ログがまだ無い過去の案件は、見込み日に1回APしたものとして数える。 */
@@ -861,6 +924,7 @@ function apEvents(scope){
 
 function renderSummary(){
   var month = $("s-month").value, scope = $("s-scope").value;
+  summaryDetails(month,scope);
   var base = state.rows.filter(function(r){ return !scope || r.person === scope; });
   var events = apEvents(scope);
 
@@ -898,6 +962,7 @@ function renderSummary(){
   var amount = contractRows.reduce(function(s,r){ return s + (Number(r.contract)||0); }, 0);
   var targetAll = 0;
   Object.keys(state.targets).forEach(function(p){ if(!scope || p===scope) targetAll += state.targets[p]; });
+  if(custom)targetAll=0;
   var apPerContract = contractRows.length
     ? (contractRows.reduce(function(s,r){ return s + Math.max(1, logsOf(r.id).length || r.apCount || 1); }, 0) / contractRows.length)
     : 0;
@@ -908,27 +973,6 @@ function renderSummary(){
     kpi(apPerContract ? apPerContract.toFixed(1) + "回" : "—", "契約までの平均AP", true);
 
   /* 担当者別 */
-  var people = Object.keys(state.targets);
-  state.rows.forEach(function(r){ if (r.person && people.indexOf(r.person)<0) people.push(r.person); });
-  var head = "<thead><tr><th>担当</th><th>AP</th><th>見積</th><th>予定</th><th>契約</th><th>実績金額</th><th>目標</th><th>達成率</th></tr></thead>";
-  var body = people.map(function(p){
-    var ap = apRows.filter(function(e){ return e.person === p; }).length;
-    var qn = quoteRows.filter(function(r){ return r.person === p; }).length;
-    var pn = plannedRows.filter(function(r){ return r.person === p; }).length;
-    var cs = contractRows.filter(function(r){ return r.person === p; });
-    var amt = cs.reduce(function(s,r){ return s + (Number(r.contract)||0); }, 0);
-    var tg = state.targets[p] || 0;
-    var pct = tg ? Math.round(amt/tg*100) : 0;
-    return "<tr><td>" + esc(p) + "</td><td>" + ap + "</td><td>" + qn + "</td><td>" + pn + "</td><td>" + cs.length +
-      "</td><td>" + yen(amt) + "</td><td>" + yen(tg) + "</td><td>" + (tg ? pct + "%" : "—") +
-      '<div class="bar"><span style="width:' + Math.min(100,pct) + '%"></span></div></td></tr>';
-  }).join("");
-  var allTg = 0; people.forEach(function(p){ allTg += state.targets[p]||0; });
-  var foot = "<tfoot><tr><td>合計</td><td>" + apRows.length + "</td><td>" + quoteRows.length + "</td><td>" +
-    plannedRows.length + "</td><td>" + contractRows.length + "</td><td>" + yen(amount) + "</td><td>" +
-    yen(allTg) + "</td><td>" + (allTg ? Math.round(amount/allTg*100)+"%" : "—") + "</td></tr></tfoot>";
-  $("s-table").innerHTML = head + "<tbody>" + body + "</tbody>" + foot;
-
   rankInto($("s-method"), apRows.filter(function(e){ return e.method; }), "method");
   rankInto($("s-result"), apRows.filter(function(e){ return e.result; }), "result");
   rankInto($("s-industry"), apRows, "industry");
@@ -1120,28 +1164,17 @@ $("fd-jarea").addEventListener("change", renderJobs);
 $("fd-q").addEventListener("input", renderShops);
 
 /* ---------- タブ ---------- */
-$("jump-wins").onclick=function(){
- const frame=$("board"),month=$("s-month").value.replace("/","-"),person=$("s-scope").value;
- function jump(){if(frame.contentWindow.openWins)frame.contentWindow.openWins(month,person);}
- tab("t-board");
- if(frame.contentWindow.openWins)jump();else frame.addEventListener('load',jump,{once:true});
-};
 function tab(which){
-  [["t-find","v-find"],["t-new","v-new"],["t-list","v-list"],["t-sum","v-sum"],["t-board","v-board"]].forEach(function(p){
+  [["t-find","v-find"],["t-new","v-new"],["t-list","v-list"],["t-sum","v-sum"]].forEach(function(p){
     var on = p[0] === which;
     $(p[0]).setAttribute("aria-selected", on ? "true" : "false");
     $(p[1]).hidden = !on;
   });
-  if (which === "t-board"){
-    if (!$("board").hasAttribute("src")) $("board").src="./dashboard.html";
-    else if ($("board").contentWindow.refreshBoard) $("board").contentWindow.refreshBoard();
-  }
-  if (which === "t-sum") renderSummary();
+  if (which === "t-sum"){ renderSummary(); if(!summaryLoaded) readDocs(); }
   if (which === "t-list") renderList();
   if (which === "t-find" && !shops.length) loadShops();
   scrollTo(0,0);
 }
-$("t-board").addEventListener("click",function(){tab("t-board");});
 $("t-find").addEventListener("click", function(){ tab("t-find"); });
 $("t-new").addEventListener("click", function(){ tab("t-new"); });
 $("t-list").addEventListener("click", function(){ tab("t-list"); });
@@ -1150,7 +1183,8 @@ $("t-sum").addEventListener("click", function(){ tab("t-sum"); });
 ["l-person","l-status"].forEach(function(id){ $(id).addEventListener("change", renderList); });
 $("l-q").addEventListener("input", renderList);
 $("l-reload").addEventListener("click", function(){ flushQueue().then(load); });
-["s-month","s-scope"].forEach(function(id){ $(id).addEventListener("change", renderSummary); });
+$("s-month").onchange=function(){custom=null;renderSummary()};
+$("s-scope").onchange=renderSummary;
 $("gas-save").addEventListener("click", function(){
   var v = $("gas-url").value.trim();
   if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(v)){
@@ -1208,7 +1242,7 @@ fetch('./jobs-feed.json',{cache:'no-store',signal:ctrl.signal}).then(res=>{
  count.textContent='求人の取得に失敗しました。再読み込みしてください。';
 }).finally(()=>clearTimeout(timer));
 })();
-if (location.hash === "#dashboard") tab("t-board");
+if (location.hash === "#dashboard") tab("t-sum");
 if (location.hash === "#find") tab("t-find");
 state.me = localStorage.getItem(LS.me) || "";
 if (state.me) $("who").textContent = "担当：" + state.me;
