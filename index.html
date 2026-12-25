@@ -172,13 +172,15 @@ tfoot td{font-weight:700;background:#f7faf9}
 [hidden]{display:none !important}
 .setup{font-size:13px;line-height:1.9}
 .setup code{background:var(--teal-l);padding:2px 6px;border-radius:5px;font-size:12px;word-break:break-all}
+@media(max-width:600px){nav.tabs button{font-size:12px;white-space:nowrap;padding:13px 1px}nav.tabs button:last-child{flex:1.3}}
+body:has(#v-board:not([hidden])) .wrap{padding-block:0}
 </style>
 </head>
 <body>
 
 <header>
   <div class="logo">泉</div>
-  <h1>営業進捗</h1>
+  <h1>営業進捗</h1><a style="font-size:12px;color:white" href="./classic.html" target="_blank" rel="noopener">旧画面 ↗</a>
   <button class="who" id="who" type="button">担当：未設定</button>
 </header>
 
@@ -186,8 +188,12 @@ tfoot td{font-weight:700;background:#f7faf9}
   <button id="t-find" role="tab" aria-selected="false">探す</button>
   <button id="t-new"  role="tab" aria-selected="true">新規登録</button>
   <button id="t-list" role="tab" aria-selected="false">案件</button>
-  <button id="t-sum"  role="tab" aria-selected="false">集計</button>
+  <button id="t-sum"  role="tab" aria-selected="false">活動集計</button>
+  <button id="t-board" role="tab" aria-selected="false">見積・成約</button>
 </nav>
+<section id="v-board" hidden>
+  <iframe id="board" title="見積管理と成約実績" style="display:block;border:none;width:100%;height:calc(100dvh - 54px);min-height:480px"></iframe>
+</section>
 
 <div class="wrap">
   <div class="pending" id="pending" hidden></div>
@@ -350,6 +356,7 @@ tfoot td{font-weight:700;background:#f7faf9}
       <h2>成績</h2>
       <p class="hint">その月に契約した件数と金額。契約日で数えます</p>
       <div class="kpis" id="s-res"></div>
+      <button class="linkrow" style="width:100%;background:white;cursor:pointer" type="button" id="jump-wins"><span class="t">この月の成約明細・全員合計を見る</span><span class="arw">›</span></button>
     </div>
 
     <div class="card">
@@ -1113,17 +1120,28 @@ $("fd-jarea").addEventListener("change", renderJobs);
 $("fd-q").addEventListener("input", renderShops);
 
 /* ---------- タブ ---------- */
+$("jump-wins").onclick=function(){
+ const frame=$("board"),month=$("s-month").value.replace("/","-"),person=$("s-scope").value;
+ function jump(){if(frame.contentWindow.openWins)frame.contentWindow.openWins(month,person);}
+ tab("t-board");
+ if(frame.contentWindow.openWins)jump();else frame.addEventListener('load',jump,{once:true});
+};
 function tab(which){
-  [["t-find","v-find"],["t-new","v-new"],["t-list","v-list"],["t-sum","v-sum"]].forEach(function(p){
+  [["t-find","v-find"],["t-new","v-new"],["t-list","v-list"],["t-sum","v-sum"],["t-board","v-board"]].forEach(function(p){
     var on = p[0] === which;
     $(p[0]).setAttribute("aria-selected", on ? "true" : "false");
     $(p[1]).hidden = !on;
   });
+  if (which === "t-board"){
+    if (!$("board").hasAttribute("src")) $("board").src="./dashboard.html";
+    else if ($("board").contentWindow.refreshBoard) $("board").contentWindow.refreshBoard();
+  }
   if (which === "t-sum") renderSummary();
   if (which === "t-list") renderList();
   if (which === "t-find" && !shops.length) loadShops();
   scrollTo(0,0);
 }
+$("t-board").addEventListener("click",function(){tab("t-board");});
 $("t-find").addEventListener("click", function(){ tab("t-find"); });
 $("t-new").addEventListener("click", function(){ tab("t-new"); });
 $("t-list").addEventListener("click", function(){ tab("t-list"); });
@@ -1190,6 +1208,7 @@ fetch('./jobs-feed.json',{cache:'no-store',signal:ctrl.signal}).then(res=>{
  count.textContent='求人の取得に失敗しました。再読み込みしてください。';
 }).finally(()=>clearTimeout(timer));
 })();
+if (location.hash === "#dashboard") tab("t-board");
 if (location.hash === "#find") tab("t-find");
 state.me = localStorage.getItem(LS.me) || "";
 if (state.me) $("who").textContent = "担当：" + state.me;

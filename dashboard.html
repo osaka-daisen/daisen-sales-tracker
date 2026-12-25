@@ -1,0 +1,117 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';connect-src https://script.google.com https://script.googleusercontent.com; style-src 'unsafe-inline';script-src 'unsafe-inline'"><title>大泉衛生｜見積管理・営業連携版</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f7;color:#183435;font:14px/1.55 "Yu Gothic UI","Meiryo",sans-serif;--teal:#007e70;--line:#e2eaea}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #d5e1df;border-radius:8px;background:white;padding:9px 13px;min-width:0}button{cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:7px;justify-content:center;white-space:nowrap}button:hover{filter:brightness(.95);border-color:var(--teal)}button:focus-visible,input:focus,select:focus,textarea:focus{outline:2px solid #42b9ab}button:disabled{opacity:.5;cursor:default}svg{width:19px;height:19px;flex:none;vertical-align:middle}.primary{background:var(--teal);color:white;border-color:transparent}.plain{background:none;border:none;color:var(--teal);padding:5px}.side{background:#103c3b;color:#daebe7;position:fixed;inset:0 auto 0 0;width:214px;padding:28px 16px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:21px;color:white;padding:0 8px 32px}.brand svg{width:39px;height:39px}.brand small{font:10px Arial;letter-spacing:2px;color:#95ccc3;display:block}.side button{background:none;border:0;color:inherit;justify-content:flex-start;width:100%;gap:13px;margin-bottom:5px;padding:13px}.side button.active,.side button:hover{background:#25605b;color:white}.side footer{margin-top:auto;font-size:12px;color:#bad5d1;border-top:1px solid #36615e;padding:18px 6px 0}.side footer button{padding:10px 0}.side em{margin-left:auto;color:#183d35;font: bold 12px Arial;background:#a0e5ca;border-radius:15px;padding:3px 8px}main{margin-left:214px;padding:0 3vw 46px;max-width:1760px}.flex,header,.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.head{justify-content:space-between}header{min-height:70px;border-bottom:1px solid #dce6e5;margin-bottom:26px;color:#607b79;font-size:13px}.pill,.status{display:inline-block;background:#e2f4ed;color:#14745b;font-weight:600;padding:4px 10px;border-radius:20px;font-size:12px;white-space:nowrap}.warn{background:#fff1df;color:#a75713}.grey{background:#eef1f4;color:#60707a}.blue{color:#256599;background:#e6f2fe}h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:.02em}h2{font-size:17px}h3{font-size:15px}small,.sub{font-size:12px;color:#617b79}small{display:block;margin-top:4px}.metrics,.pair,.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:21px 0}.pair{grid-template-columns:1.2fr 1fr}.grid{grid-template-columns:1fr 1fr}.box{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 2px 4px #153c3804;min-width:0}.metric{color:#496965;font-size:13px}.metric strong{display:block;font:700 clamp(23px,2vw,34px)/1.5 Arial;color:#173d3c;margin-top:11px}.metric i{background:#e7f6f2;color:#087969;padding:7px;border-radius:10px}.metric:last-child i{color:#bd651c;background:#fff2df}.metric:last-child strong{color:#bb5519}.bars{height:178px;display:flex;gap:8px;align-items:end;margin:14px 0 0;background:repeating-linear-gradient(0deg,transparent 0 42px,#edf2f2 42px 43px)}.bar{flex:1;display:flex;flex-direction:column;align-items:center;font:12px Arial;min-width:0;gap:7px}.bar b{width:54%;max-width:56px;background:#a3dcd2;border-radius:5px 5px 1px 1px}.bar:last-child b{background:#008879}.bar small{background:white;width:100%;text-align:center;padding:6px 0 0}.task{display:flex;align-items:center;text-align:left;justify-content:flex-start;width:100%;border:none;border-top:1px solid var(--line);border-radius:0;padding:12px 0;font-size:13px}.task span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.task small{font-weight:400}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap;font-size:13px}td,th{padding:14px 12px;border-bottom:1px solid var(--line)}th{background:#f5f8f8;color:#587371;font-size:12px}td:first-child,th:first-child{padding-left:16px}tbody tr:hover{background:#f8fcfb}.right{text-align:right;font-variant-numeric:tabular-nums}.panel{margin-top:19px}.panel>.head{margin-bottom:14px}.filters{margin:18px 0}.filters input{flex:1;min-width:180px}dialog{padding:0;border:0;border-radius:16px;color:inherit;width:min(810px,96vw);max-height:93dvh}dialog::backdrop{background:#072d2c75;backdrop-filter:blur(2px)}.pad{padding:24px}.top,.bottom{position:sticky;background:white;z-index:1;padding:16px 24px}.top{top:0;border-bottom:1px solid var(--line)}.bottom{bottom:0;border-top:1px solid var(--line);justify-content:flex-end}.grid label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}.wide{grid-column:1/-1}.item{display:grid;grid-template-columns:2.6fr .8fr 1.2fr 1fr 32px;gap:6px;align-items:center;margin:9px 0}.item input{padding:9px 6px;width:100%}.sum{background:#edf8f5;padding:16px;border-radius:8px;margin-top:14px}.paper{padding:34px}.paper h1{text-align:center;letter-spacing:.3em;margin:10px 0 24px}.paper table{white-space:normal}.paper td{overflow-wrap:anywhere}.paper p{white-space:pre-wrap;overflow-wrap:anywhere}.alert{padding:12px;background:#fff5e5;color:#945314;border-radius:9px;margin:10px 0}#toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:#113c39;color:white;padding:12px 22px;border-radius:10px;z-index:10}.empty{padding:28px;text-align:center;color:#587371}
+@media(max-width:1100px){.side{width:178px;padding:20px 9px}main{margin-left:178px;padding:0 2vw 32px}.box{padding:15px}.metrics{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}}
+@media(max-width:740px){.side{position:static;width:100%;padding:10px 12px}.brand{font-size:17px;padding:0 0 8px}.brand svg{height:28px;width:28px}.brand small,.side footer,.side em{display:none}nav{display:flex}.side button{font-size:12px;flex-direction:column;gap:4px;padding:7px 0;margin:0}main{margin:0;padding:0 12px 30px}header{margin-bottom:15px;min-height:54px}header>span{display:none}.metrics,.pair,.grid{gap:9px;margin:12px 0}.metric{padding:11px;font-size:12px}.metric strong{font-size:21px}.metric i{display:none}h1{font-size:21px}.pad,.paper,.top,.bottom{padding:14px}.grid{grid-template-columns:1fr}.item{grid-template-columns:1.8fr .7fr 1fr 24px;font-size:12px}.item .right{display:none}.bottom{gap:6px;position:static}button,input,select{padding:8px;font-size:13px}.mobile{display:block!important}}
+@media print{body{background:white}body>*:not(dialog),.top,.bottom,dialog:not([open]){display:none!important}dialog[open]{position:static;max-height:none;max-width:none;width:100%;overflow:visible}dialog::backdrop{background:white}.paper{padding:0}tr{break-inside:avoid}}
+@media(max-width:740px){nav{overflow-x:auto}.side nav button{min-width:83px}}@media(max-width:740px){.brand{display:none}.side nav button{min-width:0;font-size:11px;white-space:normal;padding:10px 1px}.side{padding:5px 2px}.side nav{gap:0}.side nav button.active{background:#27766c}.head h1{font-size:19px}.filters label{width:100%;display:flex;align-items:center;justify-content:space-between}.filters input[type=date]{width:74%}.flex{gap:7px}input[type=month]{max-width:145px}header{margin-bottom:8px}.head{gap:7px}}.side nav button.active{background:#26756d}.scroll{max-height:65vh}main{padding-bottom:70px}</style>
+<aside class="side"><div class="brand"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#7de2bf"/><path d="M8 24Q12 11 29 10Q30 30 14 30L24 17Z" fill="#103c3b"/><path d="M7 32Q15 24 23 21" fill="none" stroke="#103c3b" stroke-width="2"/></svg><div>大泉衛生<small>DAISEN EISEI</small></div></div>
+<nav id="nav"></nav><footer>見積・営業の統合版<br>読み取り専用</footer></aside>
+<main><header><div>業務ツール　／　見積管理</div><div class="flex"><span id="info"></span><button onclick="load()">↻ データを更新</button></div></header>
+<div class="head"><h1 id="title"></h1><div class="flex"><input aria-label="対象月" id="month" type="month" onchange="draw()"><a style="text-decoration:none" target="_blank" rel="noreferrer" href="https://osaka-daisen.github.io/estimate/"><button class="primary">＋ 見積書を作成 ↗</button></a></div></div>
+<div id="notice" class="alert"></div><div id="content"></div>
+<div class="box panel"><h2>端末に残った履歴を追加・編集するには</h2><p>作成時と同じブラウザで <a href="https://osaka-daisen.github.io/estimate/" target="_blank" rel="noreferrer">既存の見積書作成ツール</a> を開き、「履歴」を選択してください。端末に残っている直近50件までの明細を呼び出せます。</p><small>集計画面は読み取り専用です。見積書作成ツールでは印刷操作で履歴が記録されます。</small></div>
+<details class="box panel" id="importer"><summary style="cursor:pointer">端末の見積履歴を取り込む</summary><p>既存の見積ツールで「履歴」を表示し、日付・顧客名・物件名・金額をまとめてコピーして貼り付けます。このページを閉じるか再読み込みすると取り込み内容は消えます。</p><textarea id="paste" style="width:100%" rows="5" placeholder="履歴一覧を貼り付け"></textarea><button onclick="readLocal()">一覧に反映</button> <button onclick="local=[];$('paste').value='';$('msg').textContent='';draw()">取り込みを解除</button><p id="msg"></p></details></main><script>
+const $=id=>document.getElementById(id),e=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),yen=n=>'¥'+n.toLocaleString('ja-JP')
+const fmt=d=>d.toLocaleDateString('sv-SE',{timeZone:'Asia/Tokyo'})
+$('month').value=fmt(new Date()).slice(0,7)
+let rows=null,count=0,tab=0,busy=false,failed=false
+
+const labels=['ダッシュボード','営業案件','見積履歴','月次集計','成約実績'],salesURL='https://script.google.com/macros/s/AKfycbwCj0_D5aY16qMa9UvgousZ3gCm6f5ov59rcHYbbKXev3N1ihiqIaVqH7MbqQpgxrbkSg/exec?action=bootstrap',docURL='https://script.google.com/macros/s/AKfycbzmSkDq9_8PAc706RNqccvp0zFKVcUiO2fkwYEAxzcE41-fgMbZ-EOf9dQz5wXXnRuW/exec?action=list&limit=1000'
+let sales=null,docs=null,local=[],q='',all=false
+function amount(v){let t=String(v??'').replace(/[,¥￥円\s]/g,'');return t&&Number.isFinite(+t)?+t:null}
+function day(x){if(!x)return '';let m=String(x).match(/^(\d{4})[-年\/](\d{1,2})[-月\/](\d{1,2})(日|$| )/);if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');let d=new Date(x);return isNaN(d)?'':fmt(d)}
+function readLocal(){
+ let a=[],t=$('paste').value.split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&x!=='×')
+ for(let i=0;i<t.length;i++){
+ if(!/^\d{4}\/\d\d\/\d\d \d\d:\d\d$/.test(t[i]))continue
+ let j=[i+2,i+3].find(j=>/^[¥￥][\d,]+$/.test(t[j]||''))
+ if(j)a.push({date:day(t[i].replaceAll('/','-').replace(' ','T')+':00Z'),client:t[i+1],subject:j===i+3?t[i+2]:'',value:amount(t[j]),person:'不明',origin:'端末'})
+ }
+ $('msg').textContent=a.length?a.length+'件を取り込みました。金額は共有履歴と別集計です。':'読み取れません。履歴一覧を日付から金額まで選んでください。'
+ if(a.length){local=a;$('paste').value='';tab=2;all=true;q='';draw()}
+}
+const norm=x=>String(x||'').normalize('NFKC').replace(/株式会社|\(株\)|\s/g,'').toLowerCase()
+const candidates=r=>(sales||[]).filter(x=>norm(r.client)&&[x.client,x.site].some(n=>norm(n)===norm(r.client)))
+const sum=a=>a.reduce((s,r)=>s+(r.value||0),0)
+function group(a,k,title){
+ let m=new Map
+ for(let r of a){let n=r[k]||'未設定';if(!m.has(n))m.set(n,[]);m.get(n).push(r)}
+ return '<div class="box"><h2>'+title+'</h2>'+([...m].sort((a,b)=>b[1].length-a[1].length).map(([n,v])=>'<div style="margin:16px 0"><div class="head"><b>'+e(n)+'</b><span>'+v.length+'件　'+yen(sum(v))+'</span></div><div style="background:#edf5f3;border-radius:5px;margin-top:6px"><div style="height:6px;background:#168b7a;border-radius:5px;width:'+100*v.length/a.length+'%"></div></div></div>').join('')||'<p class="empty">集計対象なし</p>')+'</div>'
+}
+const period=r=>all||r.date.startsWith($('month').value)
+let range=null,rep=''
+function setPeriod(mode){
+ const now=new Date(),y=now.getFullYear(),m=now.getMonth()
+ const start=n=>fmt(new Date(y,m+n,1,12)),end=n=>fmt(new Date(y,m+n+1,0,12))
+ let from='',to=''
+ if(mode==='custom'){
+ from=$('from').value;to=$('to').value
+ if(!from||!to||from>to){$('errorDate').textContent='開始日と終了日を正しい順で指定してください。';return}
+ }else if(mode==='all'){all=true;range=null;draw();return}
+ else if(mode==='year'){from=y+'-01-01';to=y+'-12-31'}
+ else if(mode==='last'){from=start(-1);to=end(-1)}
+ else if(mode==='quarter'){from=start(-2);to=end(0)}
+ else {from=start(0);to=end(0)}
+ range={from,to};all=false;draw()
+}
+function dates(){
+ const ym=$('month').value
+ const from=range?.from||(all?'':ym+'-01'),to=range?.to||(all?'':fmt(new Date(+ym.slice(0,4),+ym.slice(5),0,12)))
+ return '<div class="box"><div class="head"><h2>集計期間</h2><div class="flex">'+[['今月','now'],['先月','last'],['直近3か月','quarter'],['今年','year'],['全期間','all']].map(([n,v])=>'<button data-range="'+v+'" onclick="setPeriod(this.dataset.range)">'+n+'</button>').join('')+'</div></div><div class="flex" style="margin-top:16px"><label>開始日 <input type="date" id="from" value="'+from+'"></label><label>終了日 <input type="date" id="to" value="'+to+'"></label><button class="primary" data-range="custom" onclick="setPeriod(this.dataset.range)">期間を適用</button></div><small id="errorDate" role="alert" style="color:#b64e18"></small></div>'
+}
+function names(){return [...new Set((sales||[]).map(r=>String(r.person||'担当未設定').trim()||'担当未設定'))].sort()}
+function repSummary(w){
+ const data=names().map(name=>{let a=w.filter(r=>r.person===name),b=a.filter(r=>r.value!==null);return {name,count:a.length,missing:a.length-b.length,n:b.length,value:sum(b)}}).sort((a,b)=>b.value-a.value)
+ const max=Math.max(1,...data.map(r=>r.value))
+ return '<div class="box panel"><div class="head"><h2>担当者別の契約実績</h2><button onclick="chooseRep(-1)">全員の明細</button></div><small>担当者名を押すと下の成約一覧を絞り込めます。全員合計には担当未設定も含みます。</small><div class="scroll"><table><thead><tr><th>担当者</th><th class="right">成約件数</th><th class="right">契約金額</th><th class="right">平均契約額</th><th class="right">金額未記録</th></tr></thead><tbody>'+data.map(r=>'<tr><td><button class="plain" onclick="chooseRep('+names().indexOf(r.name)+')">'+e(r.name)+'</button></td><td class="right">'+r.count+' 件</td><td class="right"><b>'+(r.n||!r.count?yen(r.value):'未記録')+'</b><div style="height:5px;margin-top:5px;background:#e2f1ec;border-radius:5px"><div style="background:#008676;height:100%;border-radius:5px;width:'+Math.max(0,r.value/max*100)+'%"></div></div></td><td class="right">'+(r.n?yen(Math.round(r.value/r.n)):'—')+'</td><td class="right">'+r.missing+' 件</td></tr>').join('')+'</tbody></table></div></div>'
+}
+function chooseRep(i){rep=names()[i]||'';q='';$('findWon').value='';$('rep').value=rep;wonList();$('findWon').scrollIntoView({block:'center'})}
+function wins(){
+return (sales||[]).filter(r=>String(r.status).includes('契約済')).map(r=>({...r,person:String(r.person||"担当未設定").trim()||"担当未設定",date:r.wonDate||r.caseDay,quote:r.value,value:r.contract})).filter(r=>tab===4&&range?r.date>=range.from&&r.date<=range.to:period(r)).sort((a,b)=>b.date.localeCompare(a.date))
+}
+function wonList(){
+rep=$('rep').value;const a=wins().filter(r=>[r.person,r.client,r.site,r.status].join(' ').toLowerCase().includes(q.trim().toLowerCase())&&(!$('rep').value||r.person===$('rep').value))
+const money=v=>v===null?'未記録':yen(v)
+$('wonTable').innerHTML='<p style="margin:10px 0">表示中 '+a.length+' 件　成約額 '+yen(sum(a))+'　金額未記録 '+a.filter(r=>r.value===null).length+' 件</p>'+(a.length?'<div class="scroll"><table><thead><tr><th>成約日</th><th>顧客名 ／ 物件</th><th>担当者</th><th class="right">見積額</th><th class="right">成約額</th><th class="right">差額</th></tr></thead><tbody>'+a.map(r=>'<tr><td>'+e(r.date||'不明')+(!r.wonDate&&r.date?'<small>案件日で集計</small>':'')+'</td><td>'+e(r.client)+'<small>'+e(r.site)+'</small></td><td>'+e(r.person)+'</td><td class="right">'+money(r.quote)+'</td><td class="right"><b>'+money(r.value)+'</b></td><td class="right">'+(r.value===null||r.quote===null?'—':yen(r.value-r.quote))+'</td></tr>').join('')+'</tbody></table></div>':'<p class="empty">該当する成約はありません</p>')
+}
+function draw(){
+$('nav').innerHTML=labels.map((n,i)=>'<button class="'+(tab===i?'active':'')+'" onclick="tab='+i+';q=\'\';draw()">'+n+'</button>').join('')
+$('title').textContent=labels[tab]
+$('notice').textContent=busy?'読み込み中…':'営業進捗 '+(sales?sales.length+'件':'取得失敗')+'　／　共有見積 '+(docs?docs.length+'件':'取得失敗')+'　／　端末 '+(local.length?local.length+'件':'未取込')+'　｜　各金額は別集計です。'
+let a=(sales||[]).filter(period),b=(docs||[]).filter(period),l=local.filter(period),quoted=a.filter(r=>r.value!==null&&r.value>0),pending=a.filter(r=>['見積','交渉','契約予定'].includes(r.status))
+$('month').hidden=tab===4
+let html=tab===4?dates():'<div class="flex filters"><button onclick="range=null;all=!all;draw()">'+(all?'選択月に戻る':'全期間を見る')+'</button><b>'+(all?'全期間':e($('month').value))+'</b><button onclick="$(\'importer\').open=true;$(\'paste\').focus()">端末履歴の取込</button></div>'
+if([0,3,4].includes(tab)){
+const w=wins(),known=w.filter(r=>r.value!==null)
+html+='<div class="box panel"><div class="head"><h2>営業全員の契約実績</h2><small>'+(range?range.from+' 〜 '+range.to:all?'全期間':e($('month').value))+'</small>'+(tab!==4?'<button class="primary" onclick="tab=4;q=String();draw()">成約一覧を見る ›</button>':'')+'</div>'
+if(!sales)html+='<p class="empty">'+(busy?'読み込み中…':'営業データを取得できませんでした')+'</p>'
+else html+='<div class="flex" style="gap:28px;margin:16px 0">'+[['成約件数',w.length+' 件'],['契約金額合計',known.length?yen(sum(w)):(w.length?'未記録':'¥0')],['平均成約額',known.length?yen(sum(w)/known.length):'—'],['金額未記録',w.length-known.length+' 件']].map(([n,v])=>'<div><small>'+n+'</small><b style="font-size:21px;color:var(--teal)">'+v+'</b></div>').join('')+'</div><small>契約済のみ。契約日がない場合は案件日を使用。平均は金額の記録がある案件のみです。</small>'
+html+='</div>'
+if(tab===4&&sales)html+=repSummary(w)+'<div class="box panel"><div class="head"><h2>成約一覧</h2><div class="flex"><input id="findWon" placeholder="顧客・物件を検索" oninput="q=this.value;wonList()"><select id="rep" onchange="wonList()"><option value="">全担当者</option>'+names().map(n=>'<option>'+e(n)+'</option>').join('')+'</select></div></div><div id="wonTable"></div></div>'
+if(tab===3&&sales)html+='<div class="pair">'+group(w,'person','成約 ／ 担当者別')+group(w,'client','成約 ／ 顧客別')+'</div>'
+}
+if(tab===0||tab===3){
+html+='<div class="metrics">'+[['営業の見積金額',sales?yen(sum(quoted)):'—','金額あり '+quoted.length+'件'],['対応状況を確認',sales?pending.length+' 件':'—','見積・交渉・契約予定'],['共有見積の作成額',docs?yen(sum(b)):'—',b.length+'件・税込'],['端末の作成額',local.length?yen(sum(l)):'—',l.length+'件・税込']].map(([t,v,h])=>'<div class="box metric">'+t+'<strong>'+v+'</strong><small>'+h+'</small></div>').join('')+'</div><small>営業は見積提出日、未記録の場合は案件日で集計。税区分は元の入力に従います。作成額には再印刷を含む場合があります。未取得の集計は対象外です。</small>'
+if(sales)html+='<div class="pair">'+group(quoted,'person','営業見積 ／ 担当者別')+group(quoted,'client','営業見積 ／ 顧客別')+'</div>'
+if(tab===3&&docs)html+='<div class="pair">'+group(b,'person','共有見積 ／ 作成者別')+group(b,'client','共有見積 ／ 顧客別')+'</div>'
+if(tab===3&&local.length)html+=group(l,'client','端末履歴 ／ 顧客別')
+}
+if(tab<3)html+='<div class="box panel"><div class="head"><h2>'+['状況確認の候補','営業案件','見積履歴と営業案件の照合'][tab]+'</h2><input id="search" placeholder="顧客・物件・担当・状況" oninput="q=this.value;list()"></div><div class="scroll" id="table"></div><small>顧客名または物件名で照合した候補です。同じ顧客の別案件も含むため、自動で確定や登録はしません。</small></div>'
+$('content').innerHTML=html;if($('wonTable')){$('findWon').value=q;$('rep').value=names().includes(rep)?rep:'';wonList()}if(tab<3){$('search').value=q;list()}
+}
+function list(){
+let h=tab===2,arr=(h?[...(docs||[]),...local]:sales||[]).filter(period).filter(r=>tab||['見積','交渉','契約予定'].includes(r.status)).filter(r=>Object.values(r).join(' ').toLowerCase().includes(q.toLowerCase())).sort((a,b)=>b.date.localeCompare(a.date))
+$('table').innerHTML=arr.length?'<table><thead><tr><th>日付</th><th>顧客・物件</th><th>担当</th><th>金額</th><th>'+(h?'営業案件の候補':'状況・次の対応')+'</th></tr></thead><tbody>'+arr.map(r=>'<tr><td>'+e(r.date||'不明')+'<small>'+e(r.origin)+'</small></td><td>'+e(r.client)+'<small>'+e(r.site||r.subject)+'</small></td><td>'+e(r.person)+'</td><td>'+(r.value===null?'未記録':yen(r.value))+'</td><td>'+(h?(sales?candidates(r).map(c=>e([c.site,c.person,c.status,c.date].join('　'))).join('<br>')||'候補なし':'照合不可'):'<span class="pill">'+e(r.status)+'</span><small>'+e(r.next)+'</small>')+'</td></tr>').join('')+'</tbody></table>':'<p class="empty">'+((h?!docs&&!local.length:!sales)?'取得できませんでした':'該当データなし')+'</p>'
+}
+async function get(url){let r=await fetch(url,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(30000)});let d=await r.json();if(!r.ok||!d.ok||!Array.isArray(d.rows))throw Error();return d.rows}
+async function load(){
+if(busy)return;busy=true;$('info').textContent='更新中…';if(!sales&&!docs)draw()
+let [s,d]=await Promise.allSettled([get(salesURL),get(docURL)])
+sales=s.value?.map(r=>({wonDate:day(r.contractDate),caseDay:day(r.date),contract:amount(r.contract),date:day(r.quoteDate)||day(r.date),client:r.company||r.shopName||'未設定',site:r.shopName,person:r.person,status:r.status,value:amount(r.quote),next:r.next,origin:day(r.quoteDate)?'見積提出日':'案件日'}))||null
+docs=d.value?.filter(r=>String(r.type).trim()==='見積書').map(r=>({date:day(r.at),client:r.client,person:r.person,subject:r.subject,value:amount(r.amount),origin:'共有'}))||null
+busy=false;$('info').textContent='確認 '+new Date().toLocaleTimeString('ja-JP');draw()
+}
+$('month').onchange=()=>{if(!$('month').value)$('month').value=fmt(new Date()).slice(0,7);range=null;all=false;draw()};window.openWins=(m,person)=>{if(/^\d{4}-\d{2}$/.test(m))$('month').value=m;rep=person;tab=4;all=false;range=null;q='';draw();scrollTo(0,0)};
+window.refreshBoard=load;document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});load()
+</script></html>
