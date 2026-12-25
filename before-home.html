@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#00806f">
+<title>大泉衛生 営業進捗</title>
+<style>
+:root{
+  --teal:#00806f; --teal-d:#00614f; --teal-l:#e4f0ed;
+  --ink:#16211f; --ink-2:#46574f; --ink-3:#78877f;
+  --bg:#f2f6f4; --card:#fff; --line:#dce5e1; --line-2:#c5d3ce;
+  --blue:#2f6fb0; --amber:#b8860b; --orange:#c2621c; --green:#00806f; --grey:#7c8b85; --purple:#6b5ea8;
+  --danger:#b3402a;
+  --sh:0 1px 2px rgba(20,32,28,.05),0 8px 22px rgba(20,32,28,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;
+  font-size:15px;line-height:1.7;padding-bottom:84px;
+}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+
+/* ヘッダー */
+header{background:var(--teal);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+header .logo{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px;flex:none}
+header h1{margin:0;font-size:16px;letter-spacing:.02em}
+header .who{margin-left:auto;font-size:12px;background:rgba(255,255,255,.16);border:0;color:#fff;
+  padding:7px 12px;border-radius:999px;cursor:pointer;font-family:inherit}
+
+/* タブ */
+nav.tabs{position:sticky;top:0;z-index:30;display:flex;background:var(--card);border-bottom:1px solid var(--line)}
+nav.tabs button{flex:1;padding:13px 4px;border:0;background:none;font-family:inherit;font-size:14px;
+  font-weight:700;color:var(--ink-3);cursor:pointer;border-bottom:3px solid transparent}
+nav.tabs button[aria-selected="true"]{color:var(--teal);border-bottom-color:var(--teal)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--sh);margin-bottom:12px}
+.card h2{margin:0 0 4px;font-size:15px}
+.card .hint{margin:0 0 12px;font-size:12px;color:var(--ink-3)}
+
+/* フォーム */
+label.fld{display:block;margin-bottom:14px}
+label.fld > span{display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
+label.fld .req{color:var(--danger);margin-left:3px}
+input,select,textarea{
+  width:100%;font-family:inherit;font-size:16px;color:var(--ink);background:#fff;
+  border:1px solid var(--line-2);border-radius:10px;padding:12px 13px;
+}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.addr-row{display:flex;align-items:stretch;border:1px solid var(--line-2);border-radius:10px;overflow:hidden;background:#fff}
+.addr-row:focus-within{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.addr-row input{border:0;border-radius:0;flex:1;min-width:0}
+.addr-row input:focus{outline:none}
+.addr-prefix{display:flex;align-items:center;padding:0 12px;background:var(--teal-l);color:var(--teal);
+  font-size:13.5px;font-weight:700;white-space:nowrap;max-width:46%;overflow:hidden}
+.addr-prefix.none{background:#f1f4f3;color:var(--ink-3);font-weight:400}
+.autostatus{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--teal-l);
+  border-radius:10px;padding:11px 13px;margin-bottom:14px}
+.autostatus .al{font-size:11.5px;font-weight:700;color:var(--teal-d)}
+.autostatus .av{font-size:14px;font-weight:700;color:var(--ink)}
+.autostatus button{margin-left:auto;padding:7px 11px;font-size:12px}
+.linkrow{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;
+  border:1px solid var(--line);border-radius:11px;padding:13px 14px;margin-bottom:8px;background:#fff}
+.linkrow:active{background:var(--teal-l)}
+.linkrow .t{font-weight:700;font-size:14px}
+.linkrow .d{font-size:12px;color:var(--ink-3);margin-left:6px;flex:1}
+.linkrow .arw{color:var(--teal);font-weight:700}
+@media(max-width:480px){.linkrow{flex-wrap:wrap}.linkrow .d{margin-left:0;flex-basis:100%}}
+.shop{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:11px;
+  padding:12px 14px;margin-bottom:8px;background:#fff}
+.shop .n{font-weight:700;font-size:14.5px}
+.shop .g{font-size:12px;color:var(--ink-3);margin-top:2px}
+.shop .a{font-size:12.5px;color:var(--ink-2);margin-top:4px}
+.shop .foot{display:flex;align-items:center;gap:8px;margin-top:9px}
+.shop .open{font-size:12px;font-weight:700;color:var(--teal-d);background:var(--teal-l);
+  padding:3px 9px;border-radius:999px}
+.shop .go{margin-left:auto;font-family:inherit;font-size:13px;font-weight:700;color:#fff;
+  background:var(--teal);border:0;border-radius:9px;padding:9px 15px;cursor:pointer}
+.shop .lnk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.shop .lnk a{font-size:11.5px;font-weight:700;color:var(--teal);background:var(--teal-l);
+  border-radius:999px;padding:4px 11px;text-decoration:none}
+.shop .lnk a:active{background:#d3e6e1}
+.shop .tel{font-size:12.5px;font-weight:700;color:var(--teal-d);text-decoration:none;
+  border-bottom:1px dashed var(--teal)}
+#fd-count .fresh{margin-left:10px;color:var(--ink-3)}
+#fd-count .stale{margin-left:10px;color:#b4451f;font-weight:700}
+.jobgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+@media(max-width:480px){.jobgrid{grid-template-columns:1fr}}
+.jobgrid a{display:block;text-align:center;text-decoration:none;font-size:13px;font-weight:700;
+  color:var(--teal);background:var(--teal-l);border-radius:10px;padding:12px 8px}
+.jobgrid a:active{background:#d3e6e1}
+.jobkw{font-size:12px;font-weight:700;color:var(--ink-2);margin:12px 0 6px}
+.logs{margin:0;padding:0;list-style:none;font-size:12.5px}
+.logs li{padding:8px 0;border-bottom:1px solid var(--line);line-height:1.6}
+.logs li:last-child{border-bottom:0}
+.logs .d{color:var(--ink-3);font-size:11.5px}
+.logs .m{font-weight:700}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.row2{grid-template-columns:1fr}}
+
+/* チップ選択 */
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-family:inherit;font-size:13.5px;padding:9px 13px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line-2);background:#fff;color:var(--ink-2);white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.chip.st[aria-pressed="true"]{background:var(--c,var(--teal));border-color:var(--c,var(--teal))}
+
+details.more{margin:2px 0 14px;border-top:1px dashed var(--line);padding-top:10px}
+details.more summary{cursor:pointer;font-size:13px;color:var(--teal);font-weight:700;list-style:none}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"＋ ";}
+details.more[open] summary::before{content:"− ";}
+
+button.primary{width:100%;font-family:inherit;font-size:16px;font-weight:700;color:#fff;background:var(--teal);
+  border:0;border-radius:12px;padding:15px;cursor:pointer}
+button.primary:active{background:var(--teal-d)}
+button.primary[disabled]{opacity:.55}
+button.ghost{font-family:inherit;font-size:13px;color:var(--teal);background:var(--teal-l);border:0;
+  border-radius:9px;padding:10px 14px;cursor:pointer;font-weight:700}
+
+/* 一覧 */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.filters select,.filters input{width:auto;flex:1;min-width:130px;font-size:14px;padding:9px 11px}
+.item{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--grey);border-radius:12px;
+  padding:12px 14px;margin-bottom:8px;cursor:pointer;box-shadow:var(--sh)}
+.item:active{background:var(--teal-l)}
+.item .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.item .name{font-weight:700;font-size:14.5px}
+.item .sub{font-size:12.5px;color:var(--ink-3);margin-top:3px}
+.item .badge{font-size:11.5px;padding:2px 9px;border-radius:999px;background:var(--teal-l);color:var(--teal);white-space:nowrap}
+.item .money{margin-left:auto;font-weight:700;font-size:13.5px;color:var(--ink-2);white-space:nowrap}
+.empty{text-align:center;color:var(--ink-3);font-size:13px;padding:30px 10px}
+
+/* 集計 */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--sh)}
+.kpi .n{font-size:26px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:11.5px;color:var(--ink-3)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--teal-l);color:var(--teal-d);font-size:11.5px;padding:9px 8px;text-align:right;white-space:nowrap}
+th:first-child{text-align:left}
+td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+td:first-child{text-align:left;font-weight:700}
+tr:last-child td{border-bottom:0}
+tfoot td{font-weight:700;background:#f7faf9}
+.bar{height:7px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:5px}
+.bar span{display:block;height:100%;background:var(--teal);border-radius:99px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.split{grid-template-columns:1fr}}
+.rank{list-style:none;margin:0;padding:0;font-size:13px}
+.rank li{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.rank li:last-child{border-bottom:0}
+.rank b{margin-left:auto;font-variant-numeric:tabular-nums}
+
+/* 下部の保存バー・モーダル・トースト */
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(16,24,22,.45);display:flex;align-items:flex-end}
+.sheet .inner{background:var(--bg);width:100%;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px 26px}
+.sheet h3{margin:0 0 2px;font-size:16px}
+.sheet .close{position:absolute;right:14px;top:-46px;background:rgba(255,255,255,.9);border:0;border-radius:999px;
+  width:38px;height:38px;font-size:18px;cursor:pointer}
+.sheetwrap{position:relative;width:100%}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;
+  padding:12px 20px;border-radius:999px;font-size:14px;z-index:80;box-shadow:var(--sh);max-width:92vw}
+.toast.err{background:var(--danger)}
+.pending{background:#fff6e5;border:1px solid #e8cf97;color:#7a5a10;border-radius:10px;padding:10px 12px;font-size:12.5px;margin-bottom:10px}
+.notready{background:#fdeceb;border:1px solid #f0bfb8;color:#8d3527;border-radius:10px;padding:12px 14px;font-size:12.5px;margin-bottom:10px;line-height:1.7}
+[hidden]{display:none !important}
+.setup{font-size:13px;line-height:1.9}
+.setup code{background:var(--teal-l);padding:2px 6px;border-radius:5px;font-size:12px;word-break:break-all}
+@media(max-width:600px){nav.tabs button{font-size:12px;white-space:nowrap;padding:13px 1px}}
+
+#v-sum .tools{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:9px 0}
+#v-sum .tools button,#v-sum .tools a,#s-table button{font:inherit;font-size:13px;cursor:pointer;color:#006e63;background:#e4f4ef;border:0;border-radius:8px;padding:9px;text-decoration:none}
+#v-sum .tools .go{background:#007e70;color:white}
+#v-sum .tools input{min-width:0;width:100%}
+#v-sum .tools label{flex:1;min-width:125px;font-size:12px}
+#v-sum .scroll{overflow:auto;max-height:390px}
+#v-sum .scroll td,#v-sum .scroll th{white-space:nowrap;text-align:left;padding:10px}
+#v-sum summary{font-weight:bold;cursor:pointer}
+#v-sum .tools button:hover{background:#14504a;color:white}
+#v-sum .kpi .n{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">泉</div>
+  <h1>営業進捗</h1><a style="font-size:12px;color:white" href="./classic.html" target="_blank" rel="noopener">旧画面 ↗</a>
+  <button class="who" id="who" type="button">担当：未設定</button>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button id="t-find" role="tab" aria-selected="false">探す</button>
+  <button id="t-new"  role="tab" aria-selected="true">新規登録</button>
+  <button id="t-list" role="tab" aria-selected="false">案件</button>
+  <button id="t-sum"  role="tab" aria-selected="false">集計</button>
+</nav>
+
+
+<div class="wrap">
+  <div class="pending" id="pending" hidden></div>
+  <div class="notready" id="notready" hidden>
+    <b>保存先がまだ設定されていません。</b>
+    このままでも入力欄は使えますが、登録内容は保存されません。
+    <button class="ghost" id="go-setup" type="button" style="margin-top:8px">設定する</button>
+  </div>
+
+  <!-- ============ 探す ============ -->
+  <section id="v-find" hidden>
+    <div class="card">
+      <h2>新しくオープンする店</h2>
+      <p class="hint">食べログの新規オープン情報から、これから開く店だけを表示しています。オープン日が近い順です。「登録」を押すと住所と業種を入れた状態で新規登録に移ります。</p>
+      <div class="filters">
+        <select id="fd-area"><option value="">大阪市・堺市すべて</option><option>大阪市</option><option>堺市</option></select>
+        <input id="fd-q" placeholder="店名・町名で絞る">
+      </div>
+      <p class="hint" id="fd-count" style="margin:0 0 8px"></p>
+      <div id="fd-list"><p class="hint" id="fd-status">読み込んでいます…</p></div>
+    </div>
+
+    <div class="card">
+      <h2>求人から探す</h2>
+<p class="hint">求人で見つけた開業予定です。掲載元で所在地と開業日を確認してから「登録」で新規入力に進んでください。</p>
+<div class="filters"><select id="jdCity" aria-label="市"><option value="">大阪市・堺市すべて</option><option>大阪市</option><option>堺市</option></select>
+<input id="jdQ" placeholder="店名・住所・建物名・階数で絞る" aria-label="求人検索"></div>
+<div class="filters"><select id="jdFlag" aria-label="更新区分"><option value="">すべての更新区分</option><option>新着</option><option>変更</option><option>既出</option></select></div>
+<p class="hint" id="jdCount" aria-live="polite"></p><div id="jdCards"></div>
+<details style="margin-top:16px"><summary style="cursor:pointer;font-weight:bold">求人サイトで直接検索</summary><div class="filters">
+        <select id="fd-jarea"><option value="大阪市">大阪市</option><option value="堺市">堺市</option></select>
+      </div>
+      <div id="fd-jobs"></div>
+      <a class="linkrow" href="https://www.hellowork.mhlw.go.jp/kensaku/GECA110010.do?action=initDisp&screenId=GECA110010" target="_blank" rel="noopener">
+        <span class="t">ハローワーク 求人情報検索</span><span class="d">条件は画面で入力してください</span><span class="arw">›</span></a></details>
+    </div>
+
+    <div class="card">
+      <h2>不動産情報から探す</h2>
+      <p class="hint">テナントの成約や空き情報から、次に入る店を先回りできます。ログインが必要です。</p>
+      <a class="linkrow" href="https://system.reins.jp/" target="_blank" rel="noopener">
+        <span class="t">REINS（レインズ）</span><span class="d">不動産流通標準情報システム</span><span class="arw">›</span></a>
+      <a class="linkrow" href="https://itandi-accounts.com/login?client_id=itandi_bb&redirect_uri=https%3A%2F%2Fitandibb.com%2Fitandi_accounts_callback&response_type=code&state=4b6dbeffa612b287495856a36066762beceaf6f8952275e07b76aefea7313cfe" target="_blank" rel="noopener">
+        <span class="t">イタンジ（ITANDI BB）</span><span class="d">空室・申込情報</span><span class="arw">›</span></a>
+      <a class="linkrow" href="https://www.realnetpro.com/" target="_blank" rel="noopener">
+        <span class="t">リアプロ（realnetpro）</span><span class="d">不動産情報</span><span class="arw">›</span></a>
+    </div>
+
+    <div class="card">
+      <h2>自社の建築データから探す</h2>
+      <p class="hint">建築確認からの見込み先。開店の半年〜1年前に掴めるので、大型案件の仕込みに向きます。</p>
+      <a class="linkrow" href="https://osaka-daisen.github.io/daisen-osaka-list/" target="_blank" rel="noopener">
+        <span class="t">大阪市 営業アタックリスト</span><span class="d">1,107件・地図つき</span><span class="arw">›</span></a>
+      <a class="linkrow" href="https://osaka-daisen.github.io/daisen-sakai-list/" target="_blank" rel="noopener">
+        <span class="t">堺市 営業アタックリスト</span><span class="d">172件・地図つき</span><span class="arw">›</span></a>
+      <a class="linkrow" href="https://docs.google.com/spreadsheets/d/1P6IF3MzdNaQYg5mDNn21HbuldvtZBCE8BB0-7cqBymQ/edit" target="_blank" rel="noopener">
+        <span class="t">食べログ新規オープン（元シート）</span><span class="d">日次で更新されます</span><span class="arw">›</span></a>
+    </div>
+  </section>
+
+  <!-- ============ 新規登録 ============ -->
+  <section id="v-new">
+    <div class="card">
+      <h2>新しい訪問先を登録</h2>
+      <p class="hint">エリアを選んでから、その先の住所だけ入れてください（区は書かなくてOK）。あとはステータスを選ぶだけです。</p>
+
+      <label class="fld"><span>エリア<i class="req">*</i></span>
+        <select id="f-area"></select></label>
+
+      <label class="fld"><span>住所<i class="req">*</i></span>
+        <div class="addr-row">
+          <span class="addr-prefix none" id="f-area-label">区を選ぶ</span>
+          <input id="f-address" placeholder="例）南船場4-6-6" autocomplete="off">
+        </div></label>
+
+      <label class="fld"><span>店名・屋号</span>
+        <input id="f-shopname" placeholder="例）もんじゃ焼き太郎" autocomplete="off"></label>
+
+      <label class="fld"><span>業種</span><select id="f-industry"></select></label>
+
+      <label class="fld"><span>AP方法<i class="req">*</i></span>
+        <div class="chips" id="f-method"></div></label>
+
+      <label class="fld"><span>結果<i class="req">*</i></span>
+        <div class="chips" id="f-result"></div></label>
+
+      <div class="autostatus">
+        <span class="al">ステータス</span>
+        <span class="av" id="f-status-text">結果を選ぶと自動で決まります</span>
+        <button type="button" class="ghost" id="f-status-edit">手で選ぶ</button>
+      </div>
+      <label class="fld" id="f-status-wrap" hidden><span>ステータス（手動）</span>
+        <div class="chips" id="f-status"></div></label>
+
+      <label class="fld"><span>次回アクション</span>
+        <div class="chips" id="f-next"></div></label>
+
+      <details class="more">
+        <summary>金額・管理会社・完成日などを入れる</summary>
+        <div class="row2">
+          <label class="fld"><span>見積金額(円)</span>
+            <input id="f-quote" inputmode="numeric" placeholder="例）8000"></label>
+          <label class="fld"><span>契約金額(円)</span>
+            <input id="f-contract" inputmode="numeric" placeholder="例）8000"></label>
+        </div>
+        <label class="fld"><span>管理会社・オーナー</span><input id="f-company" autocomplete="off"></label>
+        <div class="row2">
+          <label class="fld"><span>完成日・オープン日</span><input id="f-done" type="date"></label>
+          <label class="fld"><span>見込み日</span><input id="f-date" type="date"></label>
+        </div>
+        <label class="fld"><span>クローズ理由</span><select id="f-reason"></select></label>
+      </details>
+
+      <label class="fld"><span>メモ</span>
+        <textarea id="f-memo" placeholder="例）3/5オープン　名刺置き　オーナー不在"></textarea></label>
+
+      <button class="primary" id="save-new" type="button">登録する</button>
+    </div>
+  </section>
+
+  <!-- ============ 案件・更新 ============ -->
+  <section id="v-list" hidden>
+    <div class="card">
+      <div class="filters">
+        <select id="l-person"></select>
+        <select id="l-status"><option value="">すべてのステータス</option></select>
+        <input id="l-q" placeholder="住所・メモで検索">
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="ghost" id="l-reload" type="button">最新に更新</button>
+        <span id="l-count" style="font-size:12.5px;color:var(--ink-3)"></span>
+      </div>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <!-- ============ 集計 ============ -->
+  <section id="v-sum" hidden>
+    <div class="card">
+      <div class="tools"><h2 style="margin:0 auto 0 0">営業・見積集計</h2><a class="go" href="https://osaka-daisen.github.io/estimate/" target="_blank" rel="noreferrer">＋ 見積書を作成 ↗</a></div>
+      <div class="filters"><select id="s-month" aria-label="対象月"></select><select id="s-scope" aria-label="担当者"></select></div>
+      <div class="tools" id="periods"><button data-n="0">今月</button><button data-n="1">先月</button><button data-n="3">直近3か月</button><button data-n="12">今年</button><button data-n="-1">全期間</button></div>
+      <div class="tools"><label>開始日<input type="date" id="startDay"></label><label>終了日<input type="date" id="endDay"></label><button class="go" id="applyDays">期間を適用</button></div>
+      <p class="hint" id="currentPeriod"></p><p id="rangeError" role="alert"></p>
+      <p class="hint" id="loadInfo">営業データを読み込み中…</p>
+    </div>
+    <div class="card"><h2>営業全員の契約実績</h2><div class="kpis" id="allWins"></div>
+      <p class="hint">担当者名を押すと、その人の活動と明細に絞り込みます。契約日が空欄の案件は案件日を使います。</p>
+      <div style="overflow-x:auto"><table id="s-table"></table></div>
+    </div>
+    <div class="card"><h2 id="scopeLabel">営業活動</h2><p class="hint">訪問はAP日、見積は提出日、成約は契約日で集計</p><div class="kpis" id="s-act"></div><div class="kpis" style="margin-top:10px" id="s-res"></div></div>
+    <div class="card"><h2>成約・見積の明細</h2><div class="filters"><select id="detailType"><option>成約一覧</option><option>見積提出</option><option>営業案件</option><option>追客候補</option><option>見積作成履歴</option></select><input id="detailQ" placeholder="顧客・物件・担当者で検索"></div>
+      <p class="hint" id="detailCount"></p><div class="scroll" id="detailsTable"></div>
+      <p id="docState" class="hint"></p><div class="tools"><button id="reloadDoc">共有履歴を更新</button><button id="deviceDocs">この端末の見積履歴を表示</button></div>
+      <small>書類は作成日・税込で別集計。再印刷を含む場合があります。顧客名の一致は候補のみです。</small>
+    </div>
+    <details class="card" open><summary>顧客別・担当者別の金額</summary><div id="breakdown"></div></details>
+    <div class="card"><h2>今日の動き</h2><p class="hint">期間指定にかかわらず本日を基準に表示</p><div class="kpis" id="s-today"></div></div>
+    <div class="split">
+      <div class="card"><h2>AP方法の内訳</h2><ul class="rank" id="s-method"></ul></div>
+      <div class="card"><h2>結果の内訳</h2><ul class="rank" id="s-result"></ul></div>
+    </div>
+    <div class="split">
+      <div class="card"><h2>業種別（AP）</h2><ul class="rank" id="s-industry"></ul></div>
+      <div class="card"><h2>エリア別（AP）</h2><ul class="rank" id="s-area"></ul></div>
+    </div>
+    <div class="card"><h2>クローズ理由</h2><ul class="rank" id="s-reason"></ul></div>
+  </section>
+
+  <div class="card setup" id="setup" hidden>
+    <h2>最初の設定</h2>
+    <p class="hint">この端末で使うために、保存先のURLを一度だけ登録します。</p>
+    <label class="fld"><span>Apps Script のウェブアプリURL</span>
+      <input id="gas-url" placeholder="https://script.google.com/macros/s/..../exec"></label>
+    <button class="primary" id="gas-save" type="button">保存して読み込む</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   設定：Apps Script のウェブアプリURL
+   デプロイ後のURLをここに貼るか、画面の「最初の設定」から登録します。
+   ========================================================= */
+var GAS_URL = "https://script.google.com/macros/s/AKfycbwCj0_D5aY16qMa9UvgousZ3gCm6f5ov59rcHYbbKXev3N1ihiqIaVqH7MbqQpgxrbkSg/exec";
+
+/* サーバーに繋がる前でも使えるように、選択肢の既定値を持っておく。
+   接続後はスプレッドシートの実データで置き換わる。 */
+var DEFAULTS = {
+  person: ["木村","原田","藤川"],
+  status: ["🔵 アプローチ中","🟡 見積・交渉中","🟠 契約予定","🟢 契約済","⚫ クローズ","⬜ 時期待ち"],
+  method: ["飛び込み訪問","再訪問","TEL","DM・郵送","メール","紹介・つながり","問い合わせ"],
+  result: ["担当者と面談できた","名刺・パンフを置いた","不在だった","門前払い",
+           "見積依頼をもらった","見積を提出した","後日連絡の約束","断られた","契約になった"],
+  next:   ["📝 見積提出","📄 見積フォロー","📞 TEL","💬 返事確認","📅 アポ確認","🔄 再訪問","🏁 完成前再訪","✅ 完了","—"],
+  reason: ["契約済み業者あり","指定業者あり","他社価格が安い","予算なし","連絡不通","オーナー不在","その他"],
+  industry: ["居酒屋","焼き肉","ラーメン","和食","イタリアン","カレー","バー","立ち飲み","喫茶店","飲食店",
+             "美容室","サービス業","病院","介護施設","ホテル","民泊","マンション","アパート",
+             "テナントビル","オフィスビル","事務所","店舗","スーパー","その他"],
+  area: ["北区","都島区","福島区","此花区","中央区","西区","港区","大正区","天王寺区","浪速区",
+         "西淀川区","淀川区","東淀川区","東成区","生野区","旭区","城東区","鶴見区","阿倍野区",
+         "住之江区","住吉区","東住吉区","西成区","平野区",
+         "堺市堺区","堺市中区","堺市東区","堺市西区","堺市南区","堺市北区","堺市美原区","その他"]
+};
+
+var LS = {url:"daisen-sales-gas-url", me:"daisen-sales-me", queue:"daisen-sales-queue"};
+var $ = function(id){ return document.getElementById(id); };
+var state = {rows:[], logs:[], masters:{}, targets:{}, me:"", editing:null};
+
+/* 結果からステータスを決める（サーバー側と同じ規則）。進んだときだけ更新する。 */
+var RESULT_TO_STATUS = {
+  "契約になった":"🟢 契約済", "断られた":"⚫ クローズ",
+  "見積を提出した":"🟡 見積・交渉中", "見積依頼をもらった":"🟡 見積・交渉中"
+};
+var STATUS_RANK = {"アプローチ中":1,"見積":2,"交渉":2,"契約予定":3,"契約済":4};
+function rankOf(st){
+  var s = String(st||""), best = 0;
+  Object.keys(STATUS_RANK).forEach(function(k){ if (s.indexOf(k)>=0) best = Math.max(best, STATUS_RANK[k]); });
+  return best;
+}
+function statusFromResult(result, current){
+  var mapped = RESULT_TO_STATUS[result];
+  if (!mapped) return current || (state.masters.status||DEFAULTS.status)[0];
+  if (mapped.indexOf("クローズ")>=0 || mapped.indexOf("契約済")>=0) return mapped;
+  return rankOf(mapped) > rankOf(current) ? mapped : (current || mapped);
+}
+
+/* ---------- 共通 ---------- */
+function endpoint(){ return GAS_URL || localStorage.getItem(LS.url) || ""; }
+function toast(msg, isErr){
+  var t = document.createElement("div");
+  t.className = "toast" + (isErr ? " err" : "");
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(function(){ t.remove(); }, isErr ? 4200 : 2400);
+}
+function todayStr(){
+  var d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function yen(n){ return (Number(n)||0).toLocaleString(); }
+function statusKind(s){
+  s = String(s||"");
+  if (s.indexOf("契約済") >= 0) return {k:"contract", c:"var(--green)"};
+  if (s.indexOf("契約予定") >= 0) return {k:"planned", c:"var(--orange)"};
+  if (s.indexOf("見積") >= 0 || s.indexOf("交渉") >= 0) return {k:"quote", c:"var(--amber)"};
+  if (s.indexOf("アプローチ") >= 0) return {k:"approach", c:"var(--blue)"};
+  if (s.indexOf("クローズ") >= 0) return {k:"closed", c:"var(--grey)"};
+  if (s.indexOf("時期") >= 0) return {k:"wait", c:"var(--purple)"};
+  return {k:"other", c:"var(--grey)"};
+}
+function monthOf(dateStr){
+  var m = String(dateStr||"").match(/(\d{4})[\/\-](\d{1,2})/);
+  return m ? m[1] + "/" + String(m[2]).padStart(2,"0") : "";
+}
+
+/* ---------- 送信（オフラインでも消えないように待機列を持つ） ---------- */
+function queueGet(){ try{ return JSON.parse(localStorage.getItem(LS.queue) || "[]"); }catch(e){ return []; } }
+function queueSet(q){ try{ localStorage.setItem(LS.queue, JSON.stringify(q)); }catch(e){} renderPending(); }
+function renderPending(){
+  var q = queueGet(), el = $("pending");
+  el.hidden = q.length === 0;
+  if (q.length) el.textContent = "未送信が " + q.length + " 件あります。電波の良い場所で「最新に更新」を押すと送信します。";
+}
+function post(payload){
+  return fetch(endpoint(), {method:"POST", body:JSON.stringify(payload)})
+    .then(function(r){ return r.json(); })
+    .then(function(res){ if(!res.ok) throw new Error(res.error || "保存に失敗しました"); return res; });
+}
+function send(payload, okMsg){
+  return post(payload).then(function(res){
+    toast(okMsg);
+    return res;
+  }).catch(function(err){
+    var q = queueGet(); q.push(payload); queueSet(q);
+    toast("電波が届かないため保存待ちにしました", true);
+    throw err;
+  });
+}
+function flushQueue(){
+  var q = queueGet();
+  if (!q.length || !endpoint()) return Promise.resolve();
+  return q.reduce(function(p, item){
+    return p.then(function(){ return post(item); });
+  }, Promise.resolve()).then(function(){
+    queueSet([]);
+    toast("待機していた " + q.length + " 件を送信しました");
+  }).catch(function(){ /* まだ送れない。次回に持ち越す */ });
+}
+
+/* ---------- 読み込み ---------- */
+function load(){
+  if (!endpoint()){
+    $("setup").hidden = false;
+    $("notready").hidden = false;
+    return Promise.resolve();
+  }
+  $("setup").hidden = true;
+  $("notready").hidden = true;
+  return fetch(endpoint() + "?action=bootstrap")
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (!d.ok) throw new Error(d.error || "読み込みに失敗しました");
+      $("loadInfo").textContent="";
+      state.rows = d.rows || [];
+      state.logs = d.logs || [];
+      state.masters = d.masters || {};
+      state.targets = d.targets || {};
+      buildMasters();
+      renderList();
+      renderSummary();
+    })
+    .catch(function(e){ $("loadInfo").textContent="営業データ取得失敗。表示中の数値は未確定です。";toast("読み込めませんでした：" + e.message, true); });
+}
+
+/* ---------- 選択肢の組み立て ---------- */
+/** エリアを 大阪市 / 堺市 / その他 に分けて表示する */
+function fillAreaSelect(el, list){
+  el.innerHTML = "";
+  var ph = document.createElement("option"); ph.value = ""; ph.textContent = "（選択）"; el.appendChild(ph);
+  var sakai = [], osaka = [], other = [];
+  list.filter(function(v,i,a){ return v && a.indexOf(v) === i; }).forEach(function(v){
+    if (v.indexOf("堺市") === 0) sakai.push(v);
+    else if (/区$/.test(v)) osaka.push(v);
+    else other.push(v);
+  });
+  [["大阪市", osaka], ["堺市", sakai], ["その他", other]].forEach(function(g){
+    if (!g[1].length) return;
+    var og = document.createElement("optgroup"); og.label = g[0];
+    g[1].forEach(function(v){ var o=document.createElement("option"); o.value=v; o.textContent=v; og.appendChild(o); });
+    el.appendChild(og);
+  });
+}
+
+function fillSelect(el, list, placeholder){
+  el.innerHTML = "";
+  if (placeholder){ var o=document.createElement("option"); o.value=""; o.textContent=placeholder; el.appendChild(o); }
+  list.forEach(function(v){ var o=document.createElement("option"); o.value=v; o.textContent=v; el.appendChild(o); });
+}
+function fillChips(el, list, colorize){
+  el.innerHTML = "";
+  list.forEach(function(v){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (colorize ? " st" : "");
+    b.textContent = v; b.dataset.value = v; b.setAttribute("aria-pressed","false");
+    if (colorize) b.style.setProperty("--c", statusKind(v).c);
+    b.addEventListener("click", function(){
+      [].forEach.call(el.children, function(c){ c.setAttribute("aria-pressed", c===b ? "true":"false"); });
+    });
+    el.appendChild(b);
+  });
+}
+function chipValue(el){
+  var on = el.querySelector('[aria-pressed="true"]');
+  return on ? on.dataset.value : "";
+}
+function setChip(el, value){
+  [].forEach.call(el.children, function(c){ c.setAttribute("aria-pressed", c.dataset.value===value ? "true":"false"); });
+}
+/** 先頭の絵文字や記号を取り除いた文字を、その項目の「中身」とみなす */
+function labelKey(v){
+  var t = String(v||"").replace(/^[^぀-ヿ一-鿿A-Za-z0-9]+/, "").trim();
+  return t || String(v||"").trim();
+}
+/** ツール側の既定リストを軸に、シートにしかない値だけを足す。
+    絵文字違いで同じ意味の項目（🚶再訪問 と 🔄再訪問 など）は既定側にまとめる。 */
+function mergeOpts(serverList, defaults){
+  var out = (defaults||[]).slice();
+  var keys = {};
+  out.forEach(function(v){ keys[labelKey(v)] = true; });
+  (serverList||[]).forEach(function(v){
+    if (!v) return;
+    var k = labelKey(v);
+    if (keys[k]) return;
+    keys[k] = true;
+    out.push(v);
+  });
+  return out;
+}
+function buildMasters(){
+  var m = state.masters;
+  ["status","next","reason","method","result"].forEach(function(k){
+    m[k] = mergeOpts(m[k], DEFAULTS[k]);
+  });
+  ["person","industry","area"].forEach(function(k){
+    if (!m[k] || !m[k].length) m[k] = DEFAULTS[k];
+  });
+  fillAreaSelect($("f-area"), m.area||[]);
+  fillSelect($("f-industry"), m.industry||[], "（選択）");
+  fillSelect($("f-reason"), m.reason||[], "（なし）");
+  fillChips($("f-status"), m.status||[], true);
+  fillChips($("f-next"), m.next||[], false);
+  fillChips($("f-method"), m.method||[], false);
+  fillChips($("f-result"), m.result||[], false);
+  $("f-result").addEventListener("click", syncAutoStatus);
+  fillSelect($("l-person"), (m.person||[]), "全員");
+  fillSelect($("s-scope"), Array.from(new Set((m.person||[]).concat(state.rows.concat(state.logs).map(r=>r.person).filter(Boolean),Object.keys(state.targets)))), "全員");
+  var st = $("l-status"); fillSelect(st, m.status||[], "すべてのステータス");
+  if (state.me) $("l-person").value = state.me;
+  // 月の選択肢
+  var months = {};
+  state.rows.forEach(function(r){
+    [r.date, r.contractDate, r.quoteDate].forEach(function(dd){ var mm = monthOf(dd); if(mm) months[mm]=1; });
+  });
+  var list = Object.keys(months).sort().reverse();
+  var now = new Date(), cur = now.getFullYear()+"/"+String(now.getMonth()+1).padStart(2,"0");
+  if (list.indexOf(cur) < 0) list.unshift(cur);
+  fillSelect($("s-month"), list, "");
+  $("s-month").value = cur;
+}
+
+/* ---------- 新規登録 ---------- */
+function collectNew(){
+  return {
+    date: $("f-date").value || todayStr(),
+    person: state.me,
+    industry: $("f-industry").value,
+    area: $("f-area").value,
+    address: $("f-address").value.trim(),
+    shopName: $("f-shopname").value.trim(),
+    company: $("f-company").value.trim(),
+    done: $("f-done").value,
+    method: chipValue($("f-method")),
+    result: chipValue($("f-result")),
+    status: manualStatus ? chipValue($("f-status")) : statusFromResult(chipValue($("f-result")), ""),
+    logDate: $("f-date").value || todayStr(),
+    logMemo: $("f-memo").value.trim(),
+    quote: $("f-quote").value.replace(/[^0-9]/g,""),
+    contract: $("f-contract").value.replace(/[^0-9]/g,""),
+    next: chipValue($("f-next")),
+    reason: $("f-reason").value,
+    memo: $("f-memo").value.trim()
+  };
+}
+var manualStatus = false;
+function syncAutoStatus(){
+  if (manualStatus) return;
+  var result = chipValue($("f-result"));
+  var st = result ? statusFromResult(result, "") : "";
+  $("f-status-text").textContent = st || "結果を選ぶと自動で決まります";
+}
+$("f-status-edit").addEventListener("click", function(){
+  manualStatus = !manualStatus;
+  $("f-status-wrap").hidden = !manualStatus;
+  this.textContent = manualStatus ? "自動に戻す" : "手で選ぶ";
+  if (!manualStatus){ setChip($("f-status"), ""); syncAutoStatus(); }
+  else $("f-status-text").textContent = "下から選んでください";
+});
+
+function syncAreaLabel(){
+  var v = $("f-area").value, el = $("f-area-label");
+  el.textContent = v || "区を選ぶ";
+  el.classList.toggle("none", !v);
+}
+$("f-area").addEventListener("change", function(){
+  syncAreaLabel();
+  if ($("f-area").value) $("f-address").focus();
+});
+
+function clearNew(){
+  ["f-address","f-shopname","f-company","f-quote","f-contract","f-memo","f-done"].forEach(function(id){ $(id).value=""; });
+  $("f-date").value = todayStr();
+  setChip($("f-status"), ""); setChip($("f-next"), "");
+  setChip($("f-method"), ""); setChip($("f-result"), ""); syncAutoStatus();
+  $("f-reason").value = "";
+  $("f-area").value = ""; syncAreaLabel();
+}
+$("save-new").addEventListener("click", function(){
+  if (!state.me){ askMe(); return; }
+  var item = collectNew();
+  if (!item.area){ toast("エリア（区）を選んでください", true); $("f-area").focus(); return; }
+  if (!item.address){ toast("住所を入れてください", true); $("f-address").focus(); return; }
+  if (!item.method){ toast("AP方法を選んでください", true); return; }
+  if (!item.result){ toast("結果を選んでください", true); return; }
+  if (!endpoint()){ toast("先に保存先の設定が必要です", true); $("go-setup").click(); return; }
+  var btn = this; btn.disabled = true;
+  send({action:"create", item:item}, "登録しました")
+    .then(function(){ clearNew(); return load(); })
+    .catch(function(){ clearNew(); })
+    .then(function(){ btn.disabled = false; });
+});
+
+/* ---------- 一覧・更新 ---------- */
+function renderList(){
+  var person = $("l-person").value, status = $("l-status").value, q = $("l-q").value.trim();
+  var rows = state.rows.filter(function(r){
+    return (!person || r.person === person) &&
+           (!status || r.status === status) &&
+           (!q || (r.address + r.shopName + r.memo + r.company + r.industry).indexOf(q) >= 0);
+  }).sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
+
+  $("l-count").textContent = rows.length + " 件";
+  var host = $("list");
+  if (!rows.length){ host.innerHTML = '<div class="empty">該当する案件がありません</div>'; return; }
+  host.innerHTML = rows.slice(0, 300).map(function(r){
+    var k = statusKind(r.status);
+    var money = r.contract ? "契約 " + yen(r.contract) + "円" : (r.quote ? "見積 " + yen(r.quote) + "円" : "");
+    return '<div class="item" data-row="' + r.row + '" style="border-left-color:' + k.c + '">' +
+      '<div class="top"><span class="name">' + esc(r.shopName || r.address || "(住所なし)") + '</span>' +
+      '<span class="badge" style="color:' + k.c + '">' + esc(r.status) + '</span>' +
+      (money ? '<span class="money">' + money + '</span>' : '') + '</div>' +
+      '<div class="sub">' + [r.shopName ? r.area + r.address : "", r.lastAp || r.date, r.person, r.industry].filter(Boolean).map(esc).join("　") +
+        (logsOf(r.id).length ? "　AP" + logsOf(r.id).length + "回" : "") + '</div>' +
+      (r.memo ? '<div class="sub">' + esc(r.memo.slice(0,60)) + '</div>' : '') +
+      '</div>';
+  }).join("");
+  [].forEach.call(host.children, function(el){
+    el.addEventListener("click", function(){ openEdit(Number(el.dataset.row)); });
+  });
+}
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+function openEdit(row){
+  var r = state.rows.filter(function(x){ return x.row === row; })[0];
+  if (!r) return;
+  state.editing = r;
+  var wrap = document.createElement("div");
+  wrap.className = "sheet";
+  wrap.innerHTML =
+    '<div class="inner"><div class="sheetwrap"><button class="close" type="button">×</button>' +
+      '<h3>' + esc(r.shopName || r.address || "(住所なし)") + '</h3>' +
+      '<p class="hint">' + [r.area + r.address, r.date, r.person, r.industry].filter(Boolean).map(esc).join("　") + '</p>' +
+      '<div class="card"><h2 style="font-size:14px">訪問を記録</h2>' +
+        '<p class="hint">今日の訪問を1件として残します。ステータスは結果から自動で決まります。</p>' +
+        '<label class="fld"><span>方法</span><div class="chips" id="e-method"></div></label>' +
+        '<label class="fld"><span>結果</span><div class="chips" id="e-result"></div></label>' +
+        '<label class="fld"><span>ひとことメモ</span><input id="e-logmemo" placeholder="例）担当者不在　来週再訪"></label>' +
+        '<button class="primary" id="e-log" type="button">この訪問を記録する</button></div>' +
+      '<div class="card"><h2 style="font-size:14px">訪問履歴</h2><ul class="logs" id="e-logs"></ul></div>' +
+      '<div class="card"><h2 style="font-size:14px">案件の内容を直す</h2>' +
+      '<label class="fld"><span>ステータス</span><div class="chips" id="e-status"></div></label>' +
+      '<label class="fld"><span>次回アクション</span><div class="chips" id="e-next"></div></label>' +
+      '<div class="row2">' +
+        '<label class="fld"><span>見積金額(円)</span><input id="e-quote" inputmode="numeric" value="' + (r.quote||"") + '"></label>' +
+        '<label class="fld"><span>契約金額(円)</span><input id="e-contract" inputmode="numeric" value="' + (r.contract||"") + '"></label>' +
+      '</div>' +
+      '<div class="row2">' +
+        '<label class="fld"><span>見積提出日</span><input id="e-qdate" type="date" value="' + toInputDate(r.quoteDate) + '"></label>' +
+        '<label class="fld"><span>契約日</span><input id="e-cdate" type="date" value="' + toInputDate(r.contractDate) + '"></label>' +
+      '</div>' +
+      '<label class="fld"><span>クローズ理由</span><select id="e-reason"></select></label>' +
+      '<label class="fld"><span>店名・屋号</span><input id="e-shopname" value="' + esc(r.shopName) + '"></label>' +
+      '<label class="fld"><span>管理会社・オーナー</span><input id="e-company" value="' + esc(r.company) + '"></label>' +
+      '<label class="fld"><span>完成日・オープン日</span><input id="e-done" type="date" value="' + toInputDate(r.done) + '"></label>' +
+      '<label class="fld"><span>メモ</span><textarea id="e-memo">' + esc(r.memo) + '</textarea></label>' +
+      '<button class="primary" id="e-save" type="button">保存する</button></div>' +
+      '<div class="card"><h2 style="font-size:14px">書類をつくる</h2>' +
+        '<p class="hint">この案件の店名・住所を引き継いで開きます。上から、見積 → 契約 → 手配の順です。</p>' +
+        '<a class="linkrow" id="e-estimate" href="#" target="_blank" rel="noopener">' +
+          '<span class="t">見積書を作る</span><span class="d">宛名・現場名・住所・金額を入れた状態で開きます</span><span class="arw">›</span></a>' +
+        '<a class="linkrow" href="https://osaka-daisen.github.io/daisen-ippan-form/sakusei/" target="_blank" rel="noopener">' +
+          '<span class="t">契約書類メーカーを開く</span><span class="d">お申込みフォームの内容から契約書一式を作成</span><span class="arw">›</span></a>' +
+        '<a class="linkrow" id="e-dispatch" href="#" target="_blank" rel="noopener">' +
+          '<span class="t">収集手配書を作る</span><span class="d">住所・品目を入れた状態で開きます</span><span class="arw">›</span></a>' +
+        '<button class="ghost" id="e-formurl" type="button" style="margin-top:4px">お申込みフォームのURLをコピー</button>' +
+      '</div>' +
+    '</div></div>';
+  document.body.appendChild(wrap);
+  fillChips($("e-method"), state.masters.method||DEFAULTS.method, false);
+  fillChips($("e-result"), state.masters.result||DEFAULTS.result, false);
+  renderLogs(r.id, $("e-logs"));
+  $("e-log").addEventListener("click", function(){
+    var method = chipValue($("e-method")), result = chipValue($("e-result"));
+    if (!method){ toast("方法を選んでください", true); return; }
+    if (!result){ toast("結果を選んでください", true); return; }
+    this.disabled = true;
+    send({action:"log", item:{
+      id: r.id, row: r.row, person: state.me || r.person,
+      method: method, result: result, logMemo: $("e-logmemo").value.trim(), logDate: todayStr()
+    }}, "訪問を記録しました")
+      .then(function(){ wrap.remove(); return load(); })
+      .catch(function(){ wrap.remove(); });
+  });
+  fillChips($("e-status"), state.masters.status||[], true); setChip($("e-status"), r.status);
+  fillChips($("e-next"), state.masters.next||[], false);   setChip($("e-next"), r.next);
+  fillSelect($("e-reason"), state.masters.reason||[], "（なし）"); $("e-reason").value = r.reason || "";
+  $("e-dispatch").href = dispatchLink(r);
+  $("e-estimate").href = estimateLink(r);
+  $("e-formurl").addEventListener("click", function(){
+    var url = "https://osaka-daisen.github.io/daisen-ippan-form/?kind=ippan";
+    var btn = this;
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+      .then(function(){ btn.textContent = "コピーしました ✓"; })
+      .catch(function(){ btn.textContent = url; })
+      .then(function(){ setTimeout(function(){ btn.textContent = "お申込みフォームのURLをコピー"; }, 2600); });
+  });
+  wrap.addEventListener("click", function(e){ if (e.target === wrap) wrap.remove(); });
+  wrap.querySelector(".close").addEventListener("click", function(){ wrap.remove(); });
+  $("e-save").addEventListener("click", function(){
+    var item = {
+      id: r.id, row: r.row,
+      status: chipValue($("e-status")), next: chipValue($("e-next")),
+      quote: $("e-quote").value.replace(/[^0-9]/g,""),
+      contract: $("e-contract").value.replace(/[^0-9]/g,""),
+      reason: $("e-reason").value, company: $("e-company").value.trim(),
+      shopName: $("e-shopname").value.trim(),
+      quoteDate: $("e-qdate").value, contractDate: $("e-cdate").value,
+      done: $("e-done").value, memo: $("e-memo").value.trim()
+    };
+    this.disabled = true;
+    send({action:"update", item:item}, "更新しました")
+      .then(function(){ wrap.remove(); return load(); })
+      .catch(function(){ wrap.remove(); });
+  });
+}
+function logsOf(caseId){
+  return state.logs.filter(function(l){ return l.caseId && l.caseId === caseId; })
+    .sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
+}
+function renderLogs(caseId, el){
+  var list = logsOf(caseId);
+  el.innerHTML = list.length
+    ? list.map(function(l){
+        return "<li><span class='d'>" + esc(l.date) + "　" + esc(l.person) + "</span><br>" +
+               "<span class='m'>" + esc(l.method) + "</span>　" + esc(l.result) +
+               (l.memo ? "<br>" + esc(l.memo) : "") + "</li>";
+      }).join("")
+    : "<li style='color:var(--ink-3)'>まだ記録がありません。この案件で訪問したら上から記録してください。</li>";
+}
+
+function toInputDate(s){
+  var m = String(s||"").match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+  return m ? m[1]+"-"+String(m[2]).padStart(2,"0")+"-"+String(m[3]).padStart(2,"0") : "";
+}
+
+/* ---------- 集計（数式に頼らずこちらで計算する） ----------
+   活動＝AP日／見積提出日、成績＝契約日で数える。
+   古い行には日付が入っていないので、その場合は見込み日で代用する。 */
+function dkey(s){
+  var m = String(s||"").match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+  return m ? m[1] + "/" + String(m[2]).padStart(2,"0") + "/" + String(m[3]).padStart(2,"0") : "";
+}
+function apDate(r){ return dkey(r.date); }
+function quoteDateOf(r){ return dkey(r.quoteDate) || dkey(r.date); }
+function contractDateOf(r){ return dkey(r.contractDate) || dkey(r.date); }
+var custom=null,summaryLoaded=false,sharedDocs=[],deviceRows=[],docsState="共有履歴は未取得";
+function inMonth(k,m){return custom?custom.all||!!k&&k>=custom.a&&k<=custom.b:!!m&&k.slice(0,7)===m}
+function chooseRange(a,b){
+ if(!a||!b||a>b){$("rangeError").textContent="開始日・終了日を正しい順に指定してください";return}
+ custom={a:dkey(a),b:dkey(b)};renderSummary()
+}
+$("applyDays").onclick=()=>chooseRange($("startDay").value,$("endDay").value);
+$("periods").onclick=function(e){
+ if(!e.target.dataset.n)return;
+ const n=Number(e.target.dataset.n),now=new Date(),y=now.getFullYear(),m=now.getMonth();
+ const key=(mo,dd)=>{const dt=new Date(y,mo,dd);return dkey(dt.getFullYear()+"/"+(dt.getMonth()+1)+"/"+dt.getDate())};
+ if(n===-1)custom={all:true};
+ else if(n===3||n===12)custom={a:key(n===3?m-2:0,1),b:key(n===3?m+1:12,0)};
+ else{custom=null;const sel=$("s-month"),v=key(m-n,1).slice(0,7);if(![...sel.options].some(o=>o.value===v))sel.add(new Option(v,v));sel.value=v}
+ renderSummary()
+};
+function docDate(t){const dt=new Date(t);return isNaN(dt)?dkey(t):new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(dt).replaceAll('-','/')}
+async function readDocs(){
+ summaryLoaded=true;docsState="共有履歴を取得中…";$("docState").textContent=docsState;
+ try{
+ const res=await fetch("https://script.google.com/macros/s/AKfycbzmSkDq9_8PAc706RNqccvp0zFKVcUiO2fkwYEAxzcE41-fgMbZ-EOf9dQz5wXXnRuW/exec?action=list&limit=1000",{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(25000)}),data=await res.json();
+ if(!res.ok||!data.ok||!Array.isArray(data.rows))throw Error();
+ sharedDocs=data.rows.filter(x=>x.type==="見積書").map(x=>({date:docDate(x.at),name:x.client,site:x.subject,person:x.person,value:x.amount,source:"共有"}));
+ docsState="共有履歴を取得済み"+(data.rows.length>=1000?"（直近1,000行）":"");
+ }catch{docsState="共有履歴を取得できません。作成額は未確定です。";summaryLoaded=false}
+ renderSummary()
+}
+$("reloadDoc").onclick=readDocs;
+$("deviceDocs").onclick=function(){
+ try{deviceRows=JSON.parse(localStorage.getItem('estimate_history')||'[]').map(x=>({date:docDate(x.savedAt),name:x.clientName,site:x.siteName,person:"不明",value:x.tot,source:"端末"}));$("detailType").value="見積作成履歴";$("s-scope").value="";this.textContent="端末履歴 "+deviceRows.length+"件・再取得";renderSummary()}catch{this.textContent="端末履歴を読み取れません"}
+};
+$("detailType").onchange=renderSummary;
+$("detailQ").oninput=()=>summaryDetails($("s-month").value,$("s-scope").value);
+function summaryDetails(m,scope){
+ const by=r=>!scope||r.person===scope,inside=k=>inMonth(k,m),num=v=>Number(String(v??"").replace(/[,¥円 ]/g,''))||0,has=v=>v!=null&&String(v).trim()!=="",sum=(a,k)=>a.reduce((n,r)=>n+num(r[k]),0),money=v=>has(v)?yen(num(v))+"円":"未記録";
+ $("rangeError").textContent="";
+ let a,b;
+ if(custom){a=custom.a||'';b=custom.b||'';$("s-month").selectedIndex=-1}
+ else if(m){a=m+"/01";const [y,mo]=m.split('/').map(Number);b=m+"/"+new Date(y,mo,0).getDate()}
+ if(document.activeElement!==$("detailQ")){
+ $("startDay").value=(a||'').replaceAll('/','-');$("endDay").value=(b||'').replaceAll('/','-')}
+ $("currentPeriod").textContent=(a?a+" 〜 "+b:"全期間")+"　／　"+(scope||"全員")+(custom?"　月間目標は月選択時に表示":"");
+ $("scopeLabel").textContent=(scope||"全員")+" の営業活動・成約";
+ const kind=r=>statusKind(r.status).k,won=state.rows.filter(r=>kind(r)==='contract'&&inside(contractDateOf(r))),quotes=state.rows.filter(r=>['contract','planned','quote'].includes(kind(r))&&inside(quoteDateOf(r))),events=apEvents('').filter(r=>inside(r.date)),known=won.filter(r=>has(r.contract)),value=sum(won,'contract');
+ $("allWins").innerHTML=kpi(won.length,'成約件数')+kpi(known.length||!won.length?yen(value)+'円':'未記録','全員の契約金額',true)+kpi(known.length?yen(Math.round(value/known.length))+'円':'—','平均契約額',true)+kpi(won.length-known.length,'金額未記録');
+ const people=[...new Set([...Object.keys(state.targets),...state.rows.concat(events).map(r=>r.person||'')])];
+ const tbl=(h,rs)=>'<table><thead><tr>'+h.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rs.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ const stats=p=>{
+ const sel=r=>p===null||(r.person||'')===p,qs=quotes.filter(sel),cs=won.filter(sel),amt=sum(cs,'contract'),tg=custom?0:p===null?Object.values(state.targets).reduce((n,v)=>n+num(v),0):num(state.targets[p]);
+ return [p===null?'全員合計':p||'未設定',events.filter(sel).length,qs.length,qs.filter(r=>kind(r)==='planned').length,cs.length,cs.length&&!cs.some(r=>has(r.contract))?'未記録':money(amt),tg?money(tg):'—',tg?Math.round(amt/tg*100)+'%':'—']};
+ const table=$("s-table");table.innerHTML=tbl(['担当','AP','見積','予定','契約','契約金額','目標','達成率'],[...people.map(stats),stats(null)]).slice(7,-8);
+ Array.from(table.tBodies[0].rows).forEach((tr,i)=>{let p=people[i];if(p==='')return;let btn=document.createElement('button');btn.textContent=tr.cells[0].textContent;btn.onclick=()=>{$('s-scope').value=p||'';renderSummary()};tr.cells[0].replaceChildren(btn)});
+ const docs=sharedDocs.concat(deviceRows).filter(r=>inside(r.date)&&by(r)),mode=$('detailType').selectedIndex,q=$('detailQ').value.toLowerCase().trim();
+ const arr=[won,quotes,state.rows.filter(r=>inside(quoteDateOf(r))),quotes.filter(r=>kind(r)!=='contract'),docs][mode].filter(by).filter(r=>[r.company,r.shopName,r.person,r.name,r.site,r.status].join(' ').toLowerCase().includes(q));
+ const when=r=>mode===0?contractDateOf(r):mode===4?r.date:quoteDateOf(r);
+ arr.sort((a,b)=>when(b).localeCompare(when(a)));
+ const norm=x=>String(x||'').normalize('NFKC').replace(/株式会社|\(株\)|\s/g,'').toLowerCase();
+ const lines=arr.map(r=>mode===4?[r.date,r.source,r.name,r.site,r.person,money(r.value),state.rows.filter(x=>norm(r.name)&&[x.company,x.shopName].some(n=>norm(n)===norm(r.name))).map(x=>[x.shopName,x.person,x.status].join(' ')).join(' ／ ')||'なし']:[(when(r)||'不明')+(!dkey(mode===0?r.contractDate:r.quoteDate)&&when(r)?'（案件日）':''),r.company,r.shopName,r.person,money(r.quote),kind(r)==='contract'?money(r.contract):'—',kind(r)==='contract'&&has(r.contract)&&has(r.quote)?money(num(r.contract)-num(r.quote)):'—',r.status,r.next]);
+ $('detailsTable').innerHTML=lines.length?tbl(mode===4?['作成日','履歴','顧客','件名・物件','担当','作成額','営業案件の候補']:['日付','顧客','物件','担当','見積額','成約額','差額','状況','次回'],lines):'<p class="hint">該当する記録はありません</p>';
+ $('detailCount').textContent=arr.length+' 件　'+(mode===4?'共有 '+money(sum(arr.filter(r=>r.source==='共有'),'value'))+' ／ 端末 '+money(sum(arr.filter(r=>r.source==='端末'),'value')):(mode===0?'契約金額 ':'見積金額 ')+money(sum(arr,mode===0?'contract':'quote')));
+ $('docState').textContent=docsState+'　端末履歴は担当者不明のため全員選択時のみ表示';
+ function group(title,rows,key,val){
+ const g=new Map;rows.filter(by).forEach(r=>{let n=key(r)||'未設定';if(!g.has(n))g.set(n,[]);g.get(n).push(r)});
+ return '<h3>'+title+'</h3><div class="scroll">'+tbl(['名称','件数','記録金額'],[...g].map(([n,v])=>[n,v.length,v.some(r=>has(r[val]))?money(sum(v,val)):'未記録']))+'</div>'}
+ const client=r=>r.company||r.shopName;
+ $('breakdown').innerHTML=group('成約 ／ 顧客別',won,client,'contract')+group('提出見積 ／ 担当者別',quotes,r=>r.person,'quote')+group('提出見積 ／ 顧客別',quotes,client,'quote')+group('共有見積 ／ 作成者別',docs.filter(r=>r.source==='共有'),r=>r.person,'value')+group('共有見積 ／ 顧客別',docs.filter(r=>r.source==='共有'),r=>r.name,'value')+(deviceRows.length?group('端末見積 ／ 顧客別',docs.filter(r=>r.source==='端末'),r=>r.name,'value'):'');
+}
+
+
+/* AP件数は活動ログの件数で数える（同じ先に3回行けば3AP）。
+   ログがまだ無い過去の案件は、見込み日に1回APしたものとして数える。 */
+function apEvents(scope){
+  var withLog = {};
+  state.logs.forEach(function(l){ if (l.caseId) withLog[l.caseId] = true; });
+  var events = state.logs.map(function(l){
+    var r = state.rows.filter(function(x){ return x.id === l.caseId; })[0] || {};
+    return {date:dkey(l.date), person:l.person || r.person || "", method:l.method, result:l.result,
+            area:l.area || r.area || "", industry:r.industry || "", caseId:l.caseId};
+  });
+  state.rows.forEach(function(r){
+    if (r.id && withLog[r.id]) return;
+    events.push({date:dkey(r.date), person:r.person, method:"", result:"",
+                 area:r.area, industry:r.industry, caseId:r.id});
+  });
+  return scope ? events.filter(function(e){ return e.person === scope; }) : events;
+}
+
+function renderSummary(){
+  var month = $("s-month").value, scope = $("s-scope").value;
+  summaryDetails(month,scope);
+  var base = state.rows.filter(function(r){ return !scope || r.person === scope; });
+  var events = apEvents(scope);
+
+  /* 今日・直近7日の動き（AP日） */
+  var today = dkey(todayStr());
+  var d = new Date(); d.setDate(d.getDate() - 6);
+  var weekFrom = dkey(d.getFullYear() + "/" + (d.getMonth()+1) + "/" + d.getDate());
+  var todayAP = events.filter(function(e){ return e.date === today; });
+  var weekAP  = events.filter(function(e){ return e.date && e.date >= weekFrom && e.date <= today; });
+  var todayContract = base.filter(function(r){ return statusKind(r.status).k === "contract" && contractDateOf(r) === today; });
+  $("s-today").innerHTML =
+    kpi(todayAP.length, "今日のAP") + kpi(weekAP.length, "直近7日のAP") + kpi(todayContract.length, "今日の契約");
+
+  /* 活動（AP日・見積提出日） */
+  var apRows = events.filter(function(e){ return inMonth(e.date, month); });
+  var quoteRows = base.filter(function(r){
+    var k = statusKind(r.status).k;
+    return (k==="quote"||k==="planned"||k==="contract") && inMonth(quoteDateOf(r), month);
+  });
+  var plannedRows = base.filter(function(r){
+    return statusKind(r.status).k === "planned" && inMonth(quoteDateOf(r), month);
+  });
+  var plannedAmount = plannedRows.reduce(function(s,r){ return s + (Number(r.contract)||Number(r.quote)||0); }, 0);
+  var met = apRows.filter(function(e){ return e.result && (e.result.indexOf("面談")>=0 || e.result.indexOf("見積")>=0 || e.result.indexOf("契約")>=0); }).length;
+  var withResult = apRows.filter(function(e){ return e.result; }).length;
+  $("s-act").innerHTML =
+    kpi(apRows.length, "AP件数") + kpi(quoteRows.length, "見積提出") +
+    kpi(plannedRows.length, "契約予定") + kpi(yen(plannedAmount) + "円", "予定金額", true) +
+    kpi(withResult ? Math.round(met/withResult*100) + "%" : "—", "面談まで到達", true);
+
+  /* 成績（契約日） */
+  var contractRows = base.filter(function(r){
+    return statusKind(r.status).k === "contract" && inMonth(contractDateOf(r), month);
+  });
+  var amount = contractRows.reduce(function(s,r){ return s + (Number(r.contract)||0); }, 0);
+  var targetAll = 0;
+  Object.keys(state.targets).forEach(function(p){ if(!scope || p===scope) targetAll += state.targets[p]; });
+  if(custom)targetAll=0;
+  var apPerContract = contractRows.length
+    ? (contractRows.reduce(function(s,r){ return s + Math.max(1, logsOf(r.id).length || r.apCount || 1); }, 0) / contractRows.length)
+    : 0;
+  $("s-res").innerHTML =
+    kpi(contractRows.length, "契約件数") + kpi(yen(amount) + "円", "実績金額", true) +
+    kpi(targetAll ? yen(targetAll) + "円" : "—", "目標", true) +
+    kpi(targetAll ? Math.round(amount/targetAll*100) + "%" : "—", "達成率", true) +
+    kpi(apPerContract ? apPerContract.toFixed(1) + "回" : "—", "契約までの平均AP", true);
+
+  /* 担当者別 */
+  rankInto($("s-method"), apRows.filter(function(e){ return e.method; }), "method");
+  rankInto($("s-result"), apRows.filter(function(e){ return e.result; }), "result");
+  rankInto($("s-industry"), apRows, "industry");
+  rankInto($("s-area"), apRows, "area");
+  rankInto($("s-reason"), base.filter(function(r){
+    return statusKind(r.status).k==="closed" && inMonth(dkey(r.closeDate) || dkey(r.date), month);
+  }), "reason");
+}
+function kpi(n, l, small){
+  return '<div class="kpi"><div class="n"' + (small?' style="font-size:19px"':'') + '>' + n + '</div><div class="l">' + l + '</div></div>';
+}
+function rankInto(el, rows, key){
+  var c = {};
+  rows.forEach(function(r){ var v = r[key] || "(未設定)"; c[v] = (c[v]||0)+1; });
+  var list = Object.keys(c).sort(function(a,b){ return c[b]-c[a]; }).slice(0, 8);
+  el.innerHTML = list.length
+    ? list.map(function(k){ return "<li>" + esc(k) + "<b>" + c[k] + "</b></li>"; }).join("")
+    : '<li style="color:var(--ink-3)">この月のデータはありません</li>';
+}
+
+/* ---------- 担当の設定 ---------- */
+function askMe(){
+  var list = state.masters.person || ["木村","原田","藤川"];
+  var name = prompt("あなたの名前を入れてください（" + list.join("・") + "）", state.me || "");
+  if (name === null) return;
+  name = name.trim();
+  if (!name) return;
+  state.me = name;
+  try{ localStorage.setItem(LS.me, name); }catch(e){}
+  $("who").textContent = "担当：" + name;
+  $("l-person").value = name;
+  renderList();
+}
+$("who").addEventListener("click", askMe);
+
+/* ---------- 探す ---------- */
+var JOB_KEYWORDS = ["オープニングスタッフ", "新規オープン", "新規開業"];
+function renderJobs(){
+  var area = $("fd-jarea").value || "大阪市";
+  $("fd-jobs").innerHTML = JOB_KEYWORDS.map(function(kw){
+    var indeed = "https://jp.indeed.com/jobs?q=" + encodeURIComponent(kw) +
+                 "&l=" + encodeURIComponent(area) + "&fromage=14&sort=date";
+    var box = "https://xn--pckua2a7gp15o89zb.com/" + encodeURIComponent(kw + "の仕事-" + area);
+    return '<div class="jobkw">' + esc(kw) + '</div><div class="jobgrid">' +
+      '<a href="' + indeed + '" target="_blank" rel="noopener">Indeed（14日以内）</a>' +
+      '<a href="' + box + '" target="_blank" rel="noopener">求人ボックス</a></div>';
+  }).join("");
+}
+
+var shops = [];
+var shopsUpdated = "";   // シート側の最終取得日。収集が止まったら画面で気づけるようにする
+function loadShops(){
+  if (!endpoint()) { $("fd-status").textContent = "保存先が未設定のため読み込めません。"; return; }
+  fetch(endpoint() + "?action=tabelog")
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (!d.ok || d.kind !== "tabelog" || !d.rows) throw new Error("まだ有効になっていません");
+      shops = d.rows;
+      shopsUpdated = d.updated || "";
+      renderShops();
+    })
+    .catch(function(){
+      $("fd-status").innerHTML = "新規オープン情報はまだ読み込めません。" +
+        '<br>Apps Script を最新にすると、ここに一覧が出ます。' +
+        '<br><a href="https://docs.google.com/spreadsheets/d/1P6IF3MzdNaQYg5mDNn21HbuldvtZBCE8BB0-7cqBymQ/edit" target="_blank" rel="noopener">元のシートを開く</a>';
+    });
+}
+/** 「2026年9月18日」→「2026-09-18」。読み取れなければ空文字。 */
+function openKey(sp){
+  if (sp.openKey) return sp.openKey.replace(/\//g, "-");
+  var m = String(sp.open || "").match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+  return m ? m[1] + "-" + String(m[2]).padStart(2,"0") + "-" + String(m[3]).padStart(2,"0") : "";
+}
+function renderShops(){
+  var area = $("fd-area").value, q = $("fd-q").value.trim();
+  var list = shops.filter(function(sp){
+    var inArea = !area || (area === "堺市" ? sp.area.indexOf("堺市") === 0
+                                           : sp.area && sp.area.indexOf("堺市") < 0);
+    if (!inArea) return false;
+    return !q || (sp.name + sp.address + sp.area + sp.genre).indexOf(q) >= 0;
+  }).sort(function(a,b){
+    return (openKey(a) || "9999").localeCompare(openKey(b) || "9999");   // 日付不明は最後
+  });
+
+  var host = $("fd-list");
+  $("fd-count").innerHTML = esc(list.length + " 件（" + todayStr().replace(/-/g,"/") + " 以降にオープン）") + staleLabel();
+  if (!list.length){ host.innerHTML = '<p class="hint">該当するお店がありません。</p>'; return; }
+  host.innerHTML = list.slice(0, 120).map(function(sp, i){
+    var kw = encodeURIComponent(sp.name + " " + sp.area + sp.address);
+    var dig = telDigits(sp.tel);
+    return '<div class="shop" data-i="' + i + '">' +
+      '<div class="n">' + esc(sp.name) + '</div>' +
+      '<div class="g">' + esc(sp.genre) + '</div>' +
+      '<div class="a">' + esc(sp.area + " " + sp.address) + (sp.station ? "　" + esc(sp.station) : "") + '</div>' +
+      '<div class="lnk">' +
+        '<a href="https://tabelog.com/rstLst/?sw=' + encodeURIComponent(sp.name) + '" target="_blank" rel="noopener">食べログ</a>' +
+        '<a href="https://www.google.com/maps/search/?api=1&amp;query=' + kw + '" target="_blank" rel="noopener">地図</a>' +
+        '<a href="https://www.google.com/search?q=' + kw + '" target="_blank" rel="noopener">検索</a>' +
+      '</div>' +
+      '<div class="foot"><span class="open">' + esc(sp.open || "オープン日未定") + daysLabel(sp) + '</span>' +
+      (dig ? '<a class="tel" href="tel:' + dig + '">' + esc(sp.tel) + '</a>'
+           : (sp.tel ? '<span class="g">' + esc(sp.tel) + '</span>' : '')) +
+      '<button class="go" type="button">登録</button></div></div>';
+  }).join("");
+  var shown = list.slice(0, 120);
+  [].forEach.call(host.querySelectorAll(".shop"), function(el, i){
+    el.querySelector(".go").addEventListener("click", function(){ prefillFrom(shown[i]); });
+  });
+}
+/** 電話番号から発信用の数字だけを取り出す。
+    「情報確認中」「未開通」のような文字だけのものはリンクにしない。 */
+function telDigits(t){
+  var d = String(t || "").replace(/[^0-9]/g, "");
+  return d.length >= 9 ? d : "";
+}
+/** データがいつ更新されたかを出す。古いまま放置されていたら赤で警告する。
+    収集が止まっていたのに3か月気づかなかったことがあるため、必ず目に入る場所に出す。 */
+function staleLabel(){
+  if (!shopsUpdated) return "";
+  var days = Math.round((new Date(todayStr()) - new Date(shopsUpdated.replace(/\//g, "-"))) / 86400000);
+  var txt = "データ最終更新 " + shopsUpdated;
+  if (days >= 4) {
+    return '<span class="stale">\u26a0 ' + esc(txt) + '（' + days + '日前。収集が止まっているかもしれません）</span>';
+  }
+  return '<span class="fresh">' + esc(txt) + '</span>';
+}
+/** オープンまであと何日か */
+function daysLabel(sp){
+  var k = openKey(sp);
+  if (!k) return "";
+  var diff = Math.round((new Date(k) - new Date(todayStr())) / 86400000);
+  if (diff > 0) return "　あと" + diff + "日";
+  if (diff === 0) return "　本日";
+  return "　" + (-diff) + "日前に開店";
+}
+
+/** 案件の中身を見積書作成ツールに引き継ぐリンク。
+    見積書ツールは ?d= にJSONをbase64で入れると、その内容で編集画面が開く作り。
+    定期回収の定型（収集頻度・時間帯・休止日・付帯品目）も一緒に入れておく。 */
+function estimateLink(r){
+  var d = {
+    clientName: r.company || r.shopName || "",
+    clientSuffix: r.company ? "御中" : "様",
+    siteName: r.shopName || "",
+    siteAddress: (r.area || "") + (r.address || ""),
+    salesPerson: r.person || "",
+    items: [{ name:"事業系一般廃棄物", qty:"", price: r.quote ? String(r.quote) : "", remarks:"" }],
+    freq: "月曜日〜土曜日",
+    time: "24:00〜8:00",
+    hol: "毎週日曜日、12/31〜1/4",
+    extras: ["ビン・カン・ペットボトル", "ダンボール・シュレッター・古紙"],
+    note: "・月額でのお見積金額となります。"
+  };
+  var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(d))));
+  return "https://osaka-daisen.github.io/estimate/?d=" + encodeURIComponent(b64);
+}
+
+/** 案件の中身を収集手配書に引き継ぐリンク。
+    店名はメモの先頭（食べログから取り込んだ場合はそこに店名が入る）を使う。 */
+function dispatchLink(r){
+  var name = r.shopName || String(r.memo || "").split(/[　\s\/]/)[0] || r.company || "";
+  var q = {
+    name: name,
+    addr: (r.area || "") + (r.address || ""),
+    item: "事業系一般ごみ",
+    staff: r.person || "",
+    note: r.company ? "管理会社：" + r.company : ""
+  };
+  return "https://osaka-daisen.github.io/daisen-dispatch-tool/?" +
+    Object.keys(q).filter(function(k){ return q[k]; })
+      .map(function(k){ return k + "=" + encodeURIComponent(q[k]); }).join("&");
+}
+
+/** 探した店を新規登録フォームに流し込む */
+function prefillFrom(sp){
+  $("f-area").value = sp.area || "";
+  syncAreaLabel();
+  $("f-address").value = sp.address || "";
+  $("f-shopname").value = sp.name || "";
+  $("f-industry").value = (state.masters.industry || []).indexOf(sp.industry) >= 0 ? sp.industry : "";
+  $("f-memo").value = [sp.genre, sp.open ? "オープン " + sp.open : "", sp.tel]
+    .filter(Boolean).join("　");
+  setChip($("f-method"), ""); setChip($("f-result"), ""); syncAutoStatus();
+  tab("t-new");
+  toast(sp.name + " を下書きしました");
+}
+$("fd-area").addEventListener("change", renderShops);
+$("fd-jarea").addEventListener("change", renderJobs);
+$("fd-q").addEventListener("input", renderShops);
+
+/* ---------- タブ ---------- */
+function tab(which){
+  [["t-find","v-find"],["t-new","v-new"],["t-list","v-list"],["t-sum","v-sum"]].forEach(function(p){
+    var on = p[0] === which;
+    $(p[0]).setAttribute("aria-selected", on ? "true" : "false");
+    $(p[1]).hidden = !on;
+  });
+  if (which === "t-sum"){ renderSummary(); if(!summaryLoaded) readDocs(); }
+  if (which === "t-list") renderList();
+  if (which === "t-find" && !shops.length) loadShops();
+  scrollTo(0,0);
+}
+$("t-find").addEventListener("click", function(){ tab("t-find"); });
+$("t-new").addEventListener("click", function(){ tab("t-new"); });
+$("t-list").addEventListener("click", function(){ tab("t-list"); });
+$("t-sum").addEventListener("click", function(){ tab("t-sum"); });
+
+["l-person","l-status"].forEach(function(id){ $(id).addEventListener("change", renderList); });
+$("l-q").addEventListener("input", renderList);
+$("l-reload").addEventListener("click", function(){ flushQueue().then(load); });
+$("s-month").onchange=function(){custom=null;renderSummary()};
+$("s-scope").onchange=renderSummary;
+$("gas-save").addEventListener("click", function(){
+  var v = $("gas-url").value.trim();
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(v)){
+    toast("URLの形式が違うようです", true); return;
+  }
+  try{ localStorage.setItem(LS.url, v); }catch(e){}
+  load();
+});
+
+/* ---------- 起動 ---------- */
+$("go-setup").addEventListener("click", function(){
+  $("setup").hidden = false;
+  $("setup").scrollIntoView({behavior:"smooth", block:"center"});
+  $("gas-url").focus();
+});
+state.masters = DEFAULTS;          // まず既定の選択肢で画面を作る
+state.targets = {"木村":22000, "原田":22000, "藤川":16000};
+buildMasters();
+syncAreaLabel();
+renderJobs();
+(function(){
+const showJobs=(function(feed){
+const el=id=>document.getElementById(id);
+const link=(label,url)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
+function draw(){
+ const q=el('jdQ').value.trim().toLowerCase(), flag=el('jdFlag').value;
+ const all=feed.rows.filter(r=>r.addr.startsWith(el('jdCity').value)&&(!flag||r.flag===flag)&&[r.name,r.addr,r.building,r.floor,r.genre,...r.links.map(l=>l[0])].join(' ').toLowerCase().includes(q));
+ const stale=Date.parse(todayStr())-Date.parse(feed.day)>=172800000;
+ el('jdCount').innerHTML=(feed.warning?'<span class="stale">'+esc(feed.warning)+'</span> ':'')+all.length+'件 ／ 新着 '+all.filter(r=>r.flag==='新着').length+'件　<span class="'+(stale?'stale':'fresh')+'">更新 '+esc(feed.day)+(stale?'　更新状況を確認してください':'')+'</span>';
+ const host=el('jdCards');
+ host.innerHTML=all.map(r=>{
+ const kw=encodeURIComponent(r.addr+' '+r.building+' '+r.name);
+ return '<div class="shop"><div class="n"><span class="open">'+esc(r.flag)+'</span> '+esc(r.name)+'</div><div class="g">'+esc(r.genre)+'</div><div class="a">'+esc(r.addr)+'</div><div style="display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;background:#f3f8f7;border-radius:8px;padding:8px 10px;margin-top:7px;font-size:13px"><span>建物名　'+(r.building?'<strong>'+esc(r.building)+'</strong>':'未確認')+'</span><span>階数　'+(r.floor?'<strong style="color:#006e61">'+esc(r.floor)+(r.name.startsWith("オーケー")?"（売場）":"")+'</strong>':'未確認')+'</span></div><div class="g">'+esc(r.note)+'</div><div class="lnk">'+r.links.filter(l=>/^https:\/\//i.test(l[1])).map(l=>link(...l)).join('')+link('地図','https://www.google.com/maps/search/?api=1&query='+kw)+link('検索','https://www.google.com/search?q='+kw)+'</div><div class="foot"><span class="open">'+esc(r.open)+'</span><button type="button" class="go">登録</button></div></div>';
+ }).join('')||'<p class="hint">該当する求人はありません。</p>';
+ host.querySelectorAll('.go').forEach((b,i)=>b.onclick=()=>{
+ const r=all[i],m=r.addr.match(/^(?:大阪市)?((?:堺市)?[^区]+区)(.*)$/);
+ const type=[[/スーパー/,'スーパー'],[/居酒屋/,'居酒屋'],[/飲食|ピザ|レストラン|和食/,'飲食店'],[/クリニック|美容医療/,'病院'],[/介護|老人ホーム/,'介護施設'],[/美容室/,'美容室'],[/小売|薬局|家電|ジーンズ/,'店舗'],[/美容|サロン/,'サービス業']].find(x=>x[0].test(r.genre));
+ prefillFrom({name:r.name.startsWith('施設名未確認')?'':r.name,area:m?m[1]:'',address:[m?m[2]:r.addr,r.building,r.floor].filter(Boolean).join(" "),industry:type?type[1]:'',genre:'求人・'+r.links.map(l=>l[0]).join('/')+'　'+r.genre+'　'+r.note,open:r.open});
+ });
+}
+el('jdQ').oninput=draw;el('jdCity').onchange=el('jdFlag').onchange=draw;draw();
+})
+;
+const count=document.getElementById('jdCount');
+count.textContent='求人を読み込んでいます…';
+const ctrl=new AbortController();
+const timer=setTimeout(()=>ctrl.abort(),15000);
+fetch('./jobs-feed.json',{cache:'no-store',signal:ctrl.signal}).then(res=>{
+ if(!res.ok)throw Error();
+ return res.json();
+}).then(feed=>{
+ if(!feed.day||!Array.isArray(feed.rows))throw Error();
+ showJobs(feed);
+}).catch(()=>{
+ count.textContent='求人の取得に失敗しました。再読み込みしてください。';
+}).finally(()=>clearTimeout(timer));
+})();
+if (location.hash === "#dashboard") tab("t-sum");
+if (location.hash === "#find") tab("t-find");
+state.me = localStorage.getItem(LS.me) || "";
+if (state.me) $("who").textContent = "担当：" + state.me;
+$("f-date").value = todayStr();
+renderPending();
+flushQueue().then(load);
+window.addEventListener("online", function(){ flushQueue().then(load); });
+</script>
+</body>
+</html>
